@@ -15,6 +15,7 @@ class desktopLayout extends StatelessWidget {
     return Scaffold(
       body: Row(
         children: [
+          // the side bar
           Expanded(child: danSiderBar()),
 
           Expanded(
@@ -25,7 +26,7 @@ class desktopLayout extends StatelessWidget {
                 danHeader(),
 
                 /// body
-                body ?? SizedBox(),
+                Expanded(child: body ?? SizedBox()),
               ],
             ),
           ),

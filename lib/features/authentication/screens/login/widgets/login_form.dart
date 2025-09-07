@@ -14,6 +14,7 @@ class danLoginForm extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(loginController());
     return Form(
+      key: controller.loginFormKey,
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: danSizes.spacebtwItems),
         child: Column(
@@ -80,8 +81,8 @@ class danLoginForm extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                // onPressed: () => controller.emailAndPasswordSignIn(),
-                onPressed: () => controller.registerAdmin(),
+                onPressed: () => controller.emailAndPasswordSignIn(),
+                //onPressed: () => controller.registerAdmin(),
                 child: Text(danTexts.signIn),
               ),
             ),

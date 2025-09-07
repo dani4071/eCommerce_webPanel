@@ -12,7 +12,7 @@ class danSizes {
 
   //ICON SIZES
   static const double iconxs = 18.0;
-  static const double iconsm = 32.0;
+  static const double iconsm = 16.0;
   static const double iconmd = 32.0;
   static const double iconlg = 32.0;
 

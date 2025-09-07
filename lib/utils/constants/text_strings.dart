@@ -17,7 +17,7 @@ class danTexts {
   static const String firstname = "First Name";
   static const String lastname = "Last Name";
   static const String email = "E-mail";
-  static const String adminEmail = "danii@gmail.com";
+  static const String adminEmail = "danielnsofor@gmail.com";
   static const String adminPassword = "Man123@@";
   static const String password = "Password";
   static const String newPassword = "New Password";

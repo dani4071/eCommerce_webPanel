@@ -1,8 +1,11 @@
 import 'package:ecommerce_admin_panel/common/widgets/images/danRounded_image.dart';
+import 'package:ecommerce_admin_panel/common/widgets/shimmers/shimmer_effect.dart';
+import 'package:ecommerce_admin_panel/features/authentication/controllers/user_controller.dart';
 import 'package:ecommerce_admin_panel/utils/constants/colors.dart';
 import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:ecommerce_admin_panel/utils/device/device_utility.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter/material.dart';
 
@@ -18,6 +21,7 @@ class danHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = UserController.instance;
     return Container(
       decoration: BoxDecoration(
         color: danColors.white,
@@ -48,25 +52,31 @@ class danHeader extends StatelessWidget implements PreferredSizeWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              danRoundedImage(
-                width: 40,
-                padding: 2,
-                height: 40,
-                imageType: ImageType.asset,
-                image: danImage.facebook,
+              Obx(
+                () => danRoundedImage(
+                  width: 40,
+                  padding: 2,
+                  height: 40,
+                  imageType: controller.user.value.profilePicture.isNotEmpty ? ImageType.network : ImageType.asset,
+                  image: controller.user.value.profilePicture.isNotEmpty ? controller.user.value.profilePicture : danImage.facebook,
+                ),
               ),
 
               SizedBox(width: danSizes.sm,),
 
               // Name and Email
               if(!danDeviceUtils.isMobileScreen(context))
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Coding with Dan', style: Theme.of(context).textTheme.titleLarge,),
-                    Text('support@CodingwithDan.com', style: Theme.of(context).textTheme.labelMedium,),
-                  ],
+                Obx(
+                  () => Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      controller.isLoading.value ? danShimmerEffect(width: 50, height: 13)
+                      : Text(controller.user.value.fullName, style: Theme.of(context).textTheme.titleLarge,),
+                      controller.isLoading.value ? danShimmerEffect(width: 50, height: 13)
+                      : Text(controller.user.value.email, style: Theme.of(context).textTheme.labelMedium,),
+                    ],
+                  ),
                 )
             ],
           )
