@@ -1,10 +1,14 @@
+import 'dart:io';
+
+import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class danHelperFunction {
-  static Color? getColor(String value) {
+  static Color? getColor(String value)
+  {
     if (value == 'Green') {
       return Colors.green;
     } else if (value == 'Green') {
@@ -32,6 +36,32 @@ class danHelperFunction {
     } else {
       return null;
     }
+  }
+
+
+  static Color getOrderStatusColor(OrderStatus value)
+  {
+    if (OrderStatus.pending == value) {
+      return Colors.blue;
+    } else if (OrderStatus.processing == value) {
+      return Colors.orange;
+    } else if (OrderStatus.shipped == value) {
+      return Colors.purple;
+    } else if (OrderStatus.delivered == value) {
+      return Colors.green;
+    } else if (OrderStatus.cancelled == value) {
+      return Colors.red;
+    } else {
+      return Colors.grey;
+    }
+  }
+
+  static DateTime getStartOfWeek(DateTime date)
+  {
+    final int daysUntilMonday = date.weekday - 1;
+    final DateTime startOfWeek = date.subtract(Duration(days: daysUntilMonday));
+    return DateTime(startOfWeek.year, startOfWeek.month, startOfWeek.day, 0, 0, 0, 0, 0);
+
   }
 
   static void showSnackBar(String message) {
@@ -107,6 +137,14 @@ class danHelperFunction {
       wrappedList.add(Row(children: rowChildren,));
     }
     return wrappedList;
+  }
+
+  static bool isIOS() {
+    return Platform.isIOS;
+  }
+
+  static bool isAndroid() {
+    return Platform.isAndroid;
   }
 
   static bool isDesktopScreen(BuildContext context) {

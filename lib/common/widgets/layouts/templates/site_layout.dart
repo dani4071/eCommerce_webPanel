@@ -1,5 +1,7 @@
 import 'package:ecommerce_admin_panel/common/widgets/responsive/responsive_design.dart';
 import 'package:ecommerce_admin_panel/common/widgets/responsive/screens/desktop_layout.dart';
+import 'package:ecommerce_admin_panel/common/widgets/responsive/screens/mobile_layout.dart';
+import 'package:ecommerce_admin_panel/common/widgets/responsive/screens/tablet_layout.dart';
 import 'package:flutter/material.dart';
 
 class danSiteTemplate extends StatelessWidget {
@@ -26,8 +28,8 @@ class danSiteTemplate extends StatelessWidget {
     return Scaffold(
       body: danResponsiveWidget(
         desktop: useLayout ? desktopLayout(body: desktop) : desktop ?? Container(),
-        tablet: useLayout ? desktopLayout(body: tablet ?? desktop) : tablet ?? desktop ?? Container(),
-        mobile: useLayout ? desktopLayout(body: mobile ?? desktop) : mobile ?? desktop ?? Container(),
+        tablet: useLayout ? tabletLayout(body: tablet ?? desktop) : tablet ?? desktop ?? Container(),
+        mobile: useLayout ? mobileLayout(body: mobile ?? desktop) : mobile ?? desktop ?? Container(),
       ),
     );
   }

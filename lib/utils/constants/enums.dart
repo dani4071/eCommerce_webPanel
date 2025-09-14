@@ -17,7 +17,10 @@ enum TransactionType {buy, sell}
 enum ProductVisibilty {published, hidden}
 
 
-enum OrderStatus {pending, processing, shipped, delivered}
+enum OrderStatus {pending, processing, shipped, delivered, cancelled}
+
+
+enum MediaCategory {folders, banners, brands, categories, product, users}
 
 
 enum ImageType {network, memory, file, asset}

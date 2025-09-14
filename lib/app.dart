@@ -55,7 +55,7 @@ class desktop extends StatelessWidget {
             Expanded(
               child: danCircularContainer(
                 height: 450,
-                backgroundcolor: Colors.blue.withOpacity(0.2),
+                backgroundColor: Colors.blue.withOpacity(0.2),
                 child: Center(child: Text('Box 1')),
               ),
             ),
@@ -69,7 +69,7 @@ class desktop extends StatelessWidget {
                     Expanded(
                       child: danCircularContainer(
                         height: 50,
-                        backgroundcolor: Colors.blue.withOpacity(0.2),
+                        backgroundColor: Colors.blue.withOpacity(0.2),
                         child: Center(child: Text('Box 1')),
                       ),
                     ),
@@ -79,14 +79,14 @@ class desktop extends StatelessWidget {
                         children: [
                           Expanded(
                             child: danCircularContainer(
-                              backgroundcolor: Colors.blue.withOpacity(0.2),
+                              backgroundColor: Colors.blue.withOpacity(0.2),
                               child: Center(child: Text('Box 1')),
                             ),
                           ),
                           SizedBox(width: 20),
                           Expanded(
                             child: danCircularContainer(
-                              backgroundcolor: Colors.blue.withOpacity(0.2),
+                              backgroundColor: Colors.blue.withOpacity(0.2),
                               child: Center(child: Text('Box 1')),
                             ),
                           ),
@@ -106,7 +106,7 @@ class desktop extends StatelessWidget {
               flex: 2,
               child: danCircularContainer(
                 height: 200,
-                backgroundcolor: Colors.blue.withOpacity(0.2),
+                backgroundColor: Colors.blue.withOpacity(0.2),
                 child: Center(child: Text('Box 1')),
               ),
             ),
@@ -114,7 +114,7 @@ class desktop extends StatelessWidget {
             Expanded(
               child: danCircularContainer(
                 height: 200,
-                backgroundcolor: Colors.blue.withOpacity(0.2),
+                backgroundColor: Colors.blue.withOpacity(0.2),
                 child: Center(child: Text('Box 1')),
               ),
             ),
@@ -137,7 +137,7 @@ class tablet extends StatelessWidget {
             Expanded(
               child: danCircularContainer(
                 height: 450,
-                backgroundcolor: Colors.blue.withOpacity(0.2),
+                backgroundColor: Colors.blue.withOpacity(0.2),
                 child: Center(child: Text('Box 1')),
               ),
             ),
@@ -151,7 +151,7 @@ class tablet extends StatelessWidget {
                     Expanded(
                       child: danCircularContainer(
                         height: 50,
-                        backgroundcolor: Colors.blue.withOpacity(0.2),
+                        backgroundColor: Colors.blue.withOpacity(0.2),
                         child: Center(child: Text('Box 2')),
                       ),
                     ),
@@ -161,14 +161,14 @@ class tablet extends StatelessWidget {
                         children: [
                           Expanded(
                             child: danCircularContainer(
-                              backgroundcolor: Colors.blue.withOpacity(0.2),
+                              backgroundColor: Colors.blue.withOpacity(0.2),
                               child: Center(child: Text('Box 3')),
                             ),
                           ),
                           SizedBox(width: 20),
                           Expanded(
                             child: danCircularContainer(
-                              backgroundcolor: Colors.blue.withOpacity(0.2),
+                              backgroundColor: Colors.blue.withOpacity(0.2),
                               child: Center(child: Text('Box 4')),
                             ),
                           ),
@@ -188,14 +188,14 @@ class tablet extends StatelessWidget {
             danCircularContainer(
               height: 190,
               width: double.infinity,
-              backgroundcolor: Colors.blue.withOpacity(0.2),
+              backgroundColor: Colors.blue.withOpacity(0.2),
               child: Center(child: Text('Box 5')),
             ),
             SizedBox(height: 20),
             danCircularContainer(
               height: 190,
               width: double.infinity,
-              backgroundcolor: Colors.blue.withOpacity(0.2),
+              backgroundColor: Colors.blue.withOpacity(0.2),
               child: Center(child: Text('Box 6')),
             ),
           ],
@@ -214,37 +214,37 @@ class mobile extends StatelessWidget {
       children: [
         danCircularContainer(
           height: 200,
-          backgroundcolor: Colors.blue.withOpacity(0.2),
+          backgroundColor: Colors.blue.withOpacity(0.2),
           child: Center(child: Text('Box 1')),
         ),
         SizedBox(height: 20),
         danCircularContainer(
           height: 200,
-          backgroundcolor: Colors.blue.withOpacity(0.2),
+          backgroundColor: Colors.blue.withOpacity(0.2),
           child: Center(child: Text('Box 2')),
         ),
         SizedBox(height: 20),
         danCircularContainer(
           height: 200,
-          backgroundcolor: Colors.blue.withOpacity(0.2),
+          backgroundColor: Colors.blue.withOpacity(0.2),
           child: Center(child: Text('Box 3')),
         ),
         SizedBox(height: 20),
         danCircularContainer(
           height: 200,
-          backgroundcolor: Colors.blue.withOpacity(0.2),
+          backgroundColor: Colors.blue.withOpacity(0.2),
           child: Center(child: Text('Box 4')),
         ),
         SizedBox(height: 10),
         danCircularContainer(
           height: 200,
-          backgroundcolor: Colors.blue.withOpacity(0.2),
+          backgroundColor: Colors.blue.withOpacity(0.2),
           child: Center(child: Text('Box 5')),
         ),
         SizedBox(height: 20),
         danCircularContainer(
           height: 200,
-          backgroundcolor: Colors.blue.withOpacity(0.2),
+          backgroundColor: Colors.blue.withOpacity(0.2),
           child: Center(child: Text('Box 6')),
         ),
       ],

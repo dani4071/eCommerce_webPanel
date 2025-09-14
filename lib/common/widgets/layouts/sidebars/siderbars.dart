@@ -3,6 +3,10 @@ import 'package:ecommerce_admin_panel/utils/constants/colors.dart';
 import 'package:ecommerce_admin_panel/utils/constants/image_strings.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
+
+import '../../../../routes/routes.dart';
+import 'menu/menu_item.dart';
 
 
 class danSiderBar extends StatelessWidget {
@@ -14,7 +18,8 @@ class danSiderBar extends StatelessWidget {
       shape: BeveledRectangleBorder(),
       child: Container(
         decoration: BoxDecoration(
-          color: danColors.white,
+          //color: danColors.white,
+          color: Colors.yellow,
           border: Border(
             right: BorderSide(color: danColors.lightGrey, width: 1),
           ),
@@ -38,8 +43,8 @@ class danSiderBar extends StatelessWidget {
                     Text('MENU', style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2),),
 
 
-                    // danMenuItem(route: danRoutes.firstScreen, icon: Iconsax.status, itemName: 'Dashboard',),
-                    // danMenuItem(route: danRoutes.secondScreen, icon: Iconsax.image, itemName: 'Status',),
+                    danMenuItem(route: danRoutes.dashboard, icon: Iconsax.status, itemName: 'Dashboard',),
+                    danMenuItem(route: danRoutes.media, icon: Iconsax.image, itemName: 'Media',),
                     // danMenuItem(route: danRoutes.responsiveDesignTutorialScreen, icon: Iconsax.picture_frame, itemName: 'Banners',),
 
                   ],

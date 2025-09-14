@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 class sideBarController extends GetxController {
 
   // final activeItem = danRoutes.responsiveDesignTutorialScreen.obs;
-  final activeItem = danRoutes.login.obs;
+  final activeItem = danRoutes.dashboard.obs;
   final hoverItem = ''.obs;
 
   void changeActiveItem(String route) => activeItem.value = route;
