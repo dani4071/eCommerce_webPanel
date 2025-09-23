@@ -14,6 +14,14 @@ class danTexts {
   static const String homeAppBarTitle = "Good day for shopping";
   static const String homeAppBarSubTitle = "Daniel Nsofor";
 
+
+  static const String bannersStoragePath = "/Banners";
+  static const String brandsStoragePath = "/Brands";
+  static const String categoriesStoragePath = "/Categories";
+  static const String productsStoragePath = "/Products";
+  static const String usersStoragePath = "/Users";
+
+
   static const String firstname = "First Name";
   static const String lastname = "Last Name";
   static const String email = "E-mail";

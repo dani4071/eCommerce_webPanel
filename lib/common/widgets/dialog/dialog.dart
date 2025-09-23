@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+
+class danDialogs {
+  static defaultDialog({
+    required BuildContext context,
+    String title = 'Removal Confirmation',
+    String content = 'Removing this data will delete all related date. Are you sure?',
+    String cancelText = 'Cancel',
+    String confrimText = 'Cancel',
+    Function()? onCancel,
+    Function()? onConfirm,
+}) {
+
+    // show a confirmation dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(content),
+          actions: <Widget>[
+            TextButton(
+              onPressed: onCancel ?? ()=> Navigator.of(context).pop(),
+              child: Text(cancelText),
+            ),
+            TextButton(
+              onPressed: onConfirm,
+              child: Text(confrimText),
+            )
+          ],
+        );
+      }
+    );
+
+  }
+
+
+
+
+}

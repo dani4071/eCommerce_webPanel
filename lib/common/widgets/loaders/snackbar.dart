@@ -11,6 +11,7 @@ class danLoaders {
   static customToast({required message}) {
     ScaffoldMessenger.of(Get.context!).showSnackBar(
       SnackBar(
+        width: 500,
         elevation: 0,
         duration: const Duration(seconds: 3),
         backgroundColor: Colors.transparent,

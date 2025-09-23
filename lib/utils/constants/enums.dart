@@ -20,7 +20,7 @@ enum ProductVisibilty {published, hidden}
 enum OrderStatus {pending, processing, shipped, delivered, cancelled}
 
 
-enum MediaCategory {folders, banners, brands, categories, product, users}
+enum MediaCategory {folders, banners, brands, categories, products, users}
 
 
 enum ImageType {network, memory, file, asset}
