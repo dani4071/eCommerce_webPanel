@@ -1,8 +1,12 @@
 import 'dart:typed_data';
 import 'package:ecommerce_admin_panel/common/widgets/dialog/dialog.dart';
+import 'package:ecommerce_admin_panel/common/widgets/loaders/circular_loader.dart';
 import 'package:ecommerce_admin_panel/common/widgets/loaders/snackbar.dart';
 import 'package:ecommerce_admin_panel/data/repositories/media/media_repository.dart';
+import 'package:ecommerce_admin_panel/features/media/screens/media/widgets/media_content.dart';
+import 'package:ecommerce_admin_panel/features/media/screens/media/widgets/media_uploader.dart';
 import 'package:ecommerce_admin_panel/features/shop/models/image_model.dart';
+import 'package:ecommerce_admin_panel/utils/constants/colors.dart';
 import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:ecommerce_admin_panel/utils/constants/image_strings.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
@@ -12,8 +16,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dropzone/flutter_dropzone.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-import 'package:universal_html/html.dart' as html;
-import 'package:universal_io/io.dart';
 // import 'dart:html' as html;
 
 
@@ -23,7 +25,7 @@ class mediaController extends GetxController {
 
   final RxBool loading = false.obs;
 
-  final int initialLoadCount = 1;
+  final int initialLoadCount = 20;
   final int loadMoreCount = 25;
 
 
@@ -116,7 +118,6 @@ class mediaController extends GetxController {
 
 
 
-
   /// from chatGPT
   Future<void> selectLocalImage() async
   {
@@ -170,6 +171,7 @@ class mediaController extends GetxController {
   // }
 
 
+
   void uploadImageConfirmation()
   {
     if (selectedPath.value == MediaCategory.folders) {
@@ -187,6 +189,7 @@ class mediaController extends GetxController {
           .value.name.toUpperCase()} folder?',
     );
   }
+
 
 
   Future<void> uploadImages() async
@@ -245,9 +248,9 @@ class mediaController extends GetxController {
 
         // upload image to firestore
         uploadedImage.mediaCategory = selectedCategory.name;
-        // final id = await mediaRepository.uploadImageFileInDatabase(uploadedImage);
+        final id = await mediaRepository.uploadImageFileInDatabase(uploadedImage);
 
-        // uploadedImage.id = id;
+        uploadedImage.id = id;
 
 
         selectedImageToUpload.removeAt(i);
@@ -268,6 +271,7 @@ class mediaController extends GetxController {
       );
     }
   }
+
 
 
   void uploadImagesLoader()
@@ -293,6 +297,7 @@ class mediaController extends GetxController {
             )
     );
   }
+
 
 
   String getSelectedPath()
@@ -321,4 +326,119 @@ class mediaController extends GetxController {
     return path;
   }
 
+
+  void removeCloudImageConfirmation(ImageModel image)
+  {
+    // Delete Confirmation
+    danDialogs.defaultDialog(
+      context: Get.context!,
+      content: 'Are you sure you want to delete this image?',
+      onConfirm: () {
+        // Close the previous dialog image popup
+        Get.back();
+
+        removeCloudImage(image);
+      }
+    );
+
+  }
+
+
+  void removeCloudImage(ImageModel image) async
+  {
+    try {
+
+      // close the removeCloudImageConfrimation() Dialog
+      Get.back();
+
+      Get.defaultDialog(
+        title: '',
+        barrierDismissible: false,
+        backgroundColor: Colors.blue,
+        content: PopScope(
+          canPop: false,
+          child: SizedBox(
+            width: 150,
+            height: 150,
+            child: danCircularLoader(),
+          ),
+        )
+      );
+
+      /// i no too understand here video 29 12:36
+
+      // which folder is selected, which folder is displaying images
+      // Get the corrresponding list to update
+      RxList<ImageModel> targetList;
+
+      // Check seleted category
+      switch (selectedPath.value) {
+        case MediaCategory.banners:
+          targetList = allBannerImages;
+          break;
+        case MediaCategory.brands:
+          targetList = allBrandImages;
+          break;
+        case MediaCategory.categories:
+          targetList = allCategoryImages;
+          break;
+        case MediaCategory.products:
+          targetList = allProductImages;
+          break;
+        case MediaCategory.users:
+          targetList = allUserImages;
+          break;
+        default:
+          return;
+      }
+
+      // Remove from the list
+      targetList.remove(image);
+      update();
+
+
+      // Delete Image
+      await mediaRepository.deleteFileFromStorage(image);
+
+      danFullScreenLoader.stopLoading();
+      danLoaders.successSnackBar(title: 'Image Deleted', message: 'Image succefully deleted from your cloud storage');
+    } catch (e) {
+      danFullScreenLoader.stopLoading();
+      danLoaders.errorSnackBar(title: 'oh Snap', message: e.toString());
+    }
+  }
+
+
+
+  // images selection bottom sheet
+  Future<List<ImageModel>?> selectedImageFromMedia({List<String>? selectedUrls, bool allowSelection = true, bool multipleSelection = false}) async {
+
+    showImagesUploaderSection.value = true;
+
+
+    List<ImageModel>? selectedImages = await Get.bottomSheet<List<ImageModel>>(
+      isScrollControlled: true,
+      backgroundColor: danColors.primaryBackground,
+      FractionallySizedBox(
+        heightFactor: 1,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(danSizes.defaultSpace),
+            child: Column(
+              children: [
+                mediaUploader(),
+                mediaContent(
+                  allowSelection: allowSelection,
+                  alreadySelectedUrls: selectedUrls ?? [],
+                  allowMultipleSelection: multipleSelection,
+                )
+              ],
+            ),
+          ),
+        ),
+      )
+    );
+
+    return selectedImages;
+  }
 }

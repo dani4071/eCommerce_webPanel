@@ -2,6 +2,7 @@ import 'package:clipboard/clipboard.dart';
 import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
 import 'package:ecommerce_admin_panel/common/widgets/images/danRounded_image.dart';
 import 'package:ecommerce_admin_panel/common/widgets/loaders/snackbar.dart';
+import 'package:ecommerce_admin_panel/features/media/controllers/media_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/models/image_model.dart';
 import 'package:ecommerce_admin_panel/utils/constants/colors.dart';
 import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
@@ -127,7 +128,7 @@ class imagePopUp extends StatelessWidget {
                   SizedBox(
                     width: 300,
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () => mediaController.instance.removeCloudImageConfirmation(image),
                       child: Text(
                         'Delete Image',
                         style: TextStyle(color: Colors.red),

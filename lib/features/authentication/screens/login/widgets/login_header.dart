@@ -15,7 +15,7 @@ class danLoginHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image(width: 100, height: 100, image: AssetImage(danImage.darkAppLogo2),),
+          Image(width: 100, height: 100, image: AssetImage(danImage.t2AppLogo),),
           SizedBox(height: danSizes.spacebtwItems,),
 
           Text(danTexts.loginTitle, style: Theme.of(context).textTheme.headlineMedium,),

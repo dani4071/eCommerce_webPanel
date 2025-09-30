@@ -1,16 +1,12 @@
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:ecommerce_admin_panel/features/media/controllers/media_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/models/image_model.dart';
 import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:universal_html/html.dart' as html;
 
-import '../../../common/widgets/loaders/snackbar.dart';
 
 class MediaRepository extends GetxController {
   static MediaRepository get instance => Get.find();
@@ -55,7 +51,21 @@ class MediaRepository extends GetxController {
   //   }
   // }
 
-  // Upload image data in firebase
+  /// Upload image data in firebase
+  Future<String> uploadImageFileInDatabase(ImageModel image) async {
+    try {
+      final data = await FirebaseFirestore.instance.collection('Images').add(image.toJson());
+      return data.id;
+    } on FirebaseException catch (e) {
+      throw e.message!;
+    } on SocketException catch (e) {
+      throw e.message;
+    } on PlatformException catch (e) {
+      throw e.message!;
+    } catch (e) {
+      throw e.toString();
+    }
+  }
 
 
 
@@ -124,4 +134,25 @@ class MediaRepository extends GetxController {
       throw e.toString();
     }
   }
+
+
+  /// if you ever want to delete some image in the firebase storage, video 28 3:20 will show you how to.
+  // Delete file from firestore and corresponding document from firebase
+  Future<void> deleteFileFromStorage(ImageModel image) async
+  {
+    try {
+      // await FirebaseStorage.instance.ref(image.fullPath).delete();
+      await FirebaseFirestore.instance.collection('Images').doc(image.id).delete();
+    } on FirebaseException catch (e) {
+      throw e.message ?? 'Something went wrong while deleting image';
+    } on SocketException catch (e) {
+      throw e.message;
+    } on PlatformException catch (e) {
+      throw e.message!;
+    } catch (e) {
+      throw e.toString();
+    }
+  }
+
 }
+

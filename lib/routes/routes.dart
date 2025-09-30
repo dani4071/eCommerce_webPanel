@@ -47,8 +47,15 @@ class danRoutes {
   static const dashboard = '/dashboard';
   static const media = '/media';
 
+
+  static const categories = '/categories';
+  static const createCategory = '/category/createCategory';
+  static const editCategory = '/editCategory';
+
   static List sideBarMenuItems = [
-    dashboard
+    dashboard,
+    media,
+    categories,
   ];
 
 }

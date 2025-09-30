@@ -52,7 +52,7 @@ class mediaDesktopScreen extends StatelessWidget {
 
 
               // media
-              mediaContent(),
+              mediaContent(allowSelection: false, allowMultipleSelection: false,),
 
 
 

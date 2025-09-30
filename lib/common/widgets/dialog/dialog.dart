@@ -6,7 +6,7 @@ class danDialogs {
     String title = 'Removal Confirmation',
     String content = 'Removing this data will delete all related date. Are you sure?',
     String cancelText = 'Cancel',
-    String confrimText = 'Cancel',
+    String confrimText = 'Yes',
     Function()? onCancel,
     Function()? onConfirm,
 }) {

@@ -5,6 +5,8 @@ class danImage {
   static const String darkAppLogo = "assets/logos/bubble_black.png";
   static const String darkAppLogo2 = "assets/logos/2bubble_black.png";
   static const String lightAppLogo = "assets/logos/bubble_white.png";
+  static const String tAppLogo = "assets/logos/T.png";
+  static const String t2AppLogo = "assets/logos/T2.png";
 
 
 
@@ -16,6 +18,7 @@ class danImage {
   static const String visaLogo = "assets/logos/visa.png";
   static const String googlePayLogo = "assets/logos/googlepay.png";
   static const String applePayLogo = "assets/logos/applepay.png";
+  static const String galleryPhoto = "assets/images/content/gallery.png";
 
 
 
@@ -36,6 +39,7 @@ class danImage {
 
   static const String pencilAnimation = "assets/images/pencilAnimation.json";
   static const String loadingAnimation = "assets/images/animation/loading.json";
+  static const String boxAnimation = "assets/images/animation/box.json";
 
 
 }

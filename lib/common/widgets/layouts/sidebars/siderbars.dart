@@ -30,7 +30,7 @@ class danSiderBar extends StatelessWidget {
               danRoundedImage(
                 width: 100,
                 height: 100,
-                image: danImage.darkAppLogo2,
+                image: danImage.t2AppLogo,
                 backgroundColor: Colors.transparent,
               ),
               SizedBox(height: danSizes.spacebtwsections,),
@@ -45,6 +45,7 @@ class danSiderBar extends StatelessWidget {
 
                     danMenuItem(route: danRoutes.dashboard, icon: Iconsax.status, itemName: 'Dashboard',),
                     danMenuItem(route: danRoutes.media, icon: Iconsax.image, itemName: 'Media',),
+                    danMenuItem(route: danRoutes.categories, icon: Iconsax.category_2, itemName: 'Categories',),
                     // danMenuItem(route: danRoutes.responsiveDesignTutorialScreen, icon: Iconsax.picture_frame, itemName: 'Banners',),
 
                   ],

@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ecommerce_admin_panel/utils/formatters/formatter.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter_dropzone/flutter_dropzone.dart';
 import 'package:get/get.dart';
 
 
@@ -59,10 +58,10 @@ class ImageModel {
       'url': url,
       'folder': folder,
       // 'sizeBytes': sizeBytes,
-      'sizeBytes': 192141,
+      'sizeBytes': 1917141,
       'filename': filename,
       // 'fullPath': fullPath,
-      'fullPath': "gumball2.png",
+      'fullPath': "lipstick.png",
       // 'createdAt': createdAt?.toUtc(),
       'createdAt': DateTime.now().toUtc(),
       // 'contentType': contentType,

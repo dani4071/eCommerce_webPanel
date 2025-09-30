@@ -1,8 +1,6 @@
-import 'package:ecommerce_admin_panel/features/shop/screens/dashboard/widget/weekly_sales.dart' as controller;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import '../../../../../common/custom_shapes/containers/circular_container.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';

@@ -1,18 +1,10 @@
-import 'package:data_table_2/data_table_2.dart';
 import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
-import 'package:ecommerce_admin_panel/common/widgets/data_table/paginated_data_table.dart';
-import 'package:ecommerce_admin_panel/common/widgets/images/danRounded_image.dart';
-import 'package:ecommerce_admin_panel/features/shop/controller/dashboard/dashboard_controller.dart';
+import 'package:ecommerce_admin_panel/features/shop/controller/product/product_image_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/screens/dashboard/table/data_table.dart';
-import 'package:ecommerce_admin_panel/utils/constants/colors.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
-import 'package:ecommerce_admin_panel/utils/device/device_utility.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 
-import '../../../../../common/widgets/section_heading/section_heading.dart';
 import '../widget/dashboard_card.dart';
 import '../widget/order_status_graph.dart';
 import '../widget/weekly_sales.dart';
@@ -22,7 +14,7 @@ class dashboardDesktopScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(dashboardController());
+    final controller = Get.put(productImageController());
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       body: SingleChildScrollView(
@@ -33,6 +25,9 @@ class dashboardDesktopScreen extends StatelessWidget {
             children: [
               // heading
               Text('Dashboard', style: Theme.of(context).textTheme.headlineLarge,),
+              ElevatedButton(onPressed: () => controller.selectThumbnailImage(), child: Text('Select Single Image')),
+              SizedBox(height: danSizes.spacebtwsections,),
+              ElevatedButton(onPressed: () => controller.selectMultipleProductImages(), child: Text('Select Multiple Image')),
               SizedBox(height: danSizes.spacebtwsections,),
 
 
