@@ -49,13 +49,38 @@ class danRoutes {
 
 
   static const categories = '/categories';
-  static const createCategory = '/category/createCategory';
+  static const createCategory = '/createCategory';
   static const editCategory = '/editCategory';
+
+  static const brands = '/brands';
+  static const createBrand = '/createBrand';
+  static const editBrand = '/editBrand';
+
+  static const banners = '/banners';
+  static const createBanner = '/createBanners';
+  static const editBanner = '/editBanners';
+
+  static const products = '/products';
+  static const createProducts = '/createProducts';
+  static const editProducts = '/editProducts';
+
+  static const customers = '/customers';
+  static const createCustomers = '/createCustomer';
+  static const customerDetails = '/customerDetails';
+
+  static const orders = '/orders';
+  static const orderDetails = '/orderDetails';
+
+  static const coupons = '/coupons';
+  static const settings = '/settings';
+  static const profile = '/profile';
+
 
   static List sideBarMenuItems = [
     dashboard,
     media,
     categories,
+    brands,
   ];
 
 }

@@ -9,11 +9,13 @@ class danTableHeader extends StatelessWidget {
     required this.buttonText,
     this.searchController,
     this.searchOnChanged,
+    this.showLeftWidget = true,
   });
 
   final Function()? onPressed;
   final String buttonText;
 
+  final bool showLeftWidget;
   final TextEditingController? searchController;
   final Function(String)? searchOnChanged;
 
@@ -23,7 +25,7 @@ class danTableHeader extends StatelessWidget {
       children: [
         Expanded(
           flex: danDeviceUtils.isDesktopScreen(context) ? 3 : 1,
-          child: Row(
+          child: showLeftWidget ? Row(
             children: [
               SizedBox(
                 width: 200,
@@ -33,7 +35,7 @@ class danTableHeader extends StatelessWidget {
                 ),
               ),
             ],
-          ),
+          ) : SizedBox.shrink(),
         ),
 
         Expanded(

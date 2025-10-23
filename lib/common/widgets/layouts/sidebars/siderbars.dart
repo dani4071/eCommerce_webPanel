@@ -46,6 +46,19 @@ class danSiderBar extends StatelessWidget {
                     danMenuItem(route: danRoutes.dashboard, icon: Iconsax.status, itemName: 'Dashboard',),
                     danMenuItem(route: danRoutes.media, icon: Iconsax.image, itemName: 'Media',),
                     danMenuItem(route: danRoutes.categories, icon: Iconsax.category_2, itemName: 'Categories',),
+                    danMenuItem(route: danRoutes.brands, icon: Iconsax.dcube, itemName: 'Brands',),
+                    danMenuItem(route: danRoutes.banners, icon: Iconsax.picture_frame, itemName: 'Banners',),
+                    danMenuItem(route: danRoutes.products, icon: Iconsax.shopping_bag, itemName: 'Products',),
+                    danMenuItem(route: danRoutes.customers, icon: Iconsax.profile_2user, itemName: 'Customers',),
+                    danMenuItem(route: danRoutes.orders, icon: Iconsax.convert_3d_cube, itemName: 'Orders',),
+
+                    // Other Menu Items
+                    Text('OTHER', style: Theme.of(context).textTheme.bodySmall!.apply(letterSpacingDelta: 1.2),),
+                    danMenuItem(route: danRoutes.profile, icon: Iconsax.user, itemName: 'Profile',),
+                    danMenuItem(route: danRoutes.settings, icon: Iconsax.setting_2, itemName: 'Settings',),
+
+
+                    danMenuItem(route: 'logout', icon: Iconsax.logout, itemName: 'Logout',),
                     // danMenuItem(route: danRoutes.responsiveDesignTutorialScreen, icon: Iconsax.picture_frame, itemName: 'Banners',),
 
                   ],

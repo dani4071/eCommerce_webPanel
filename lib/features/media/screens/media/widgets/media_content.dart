@@ -46,6 +46,7 @@ class mediaContent extends StatelessWidget {
           // Media image header
           // Folders dropdown
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
@@ -68,7 +69,7 @@ class mediaContent extends StatelessWidget {
                 ],
               ),
 
-              if(allowMultipleSelection) buildAddSelectedImageButton(),
+              if(allowSelection) buildAddSelectedImageButton(),
             ],
           ),
 

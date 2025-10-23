@@ -47,6 +47,7 @@ dependencies:
   flutter_native_splash: ^2.4.6
   smooth_page_indicator: ^1.2.1
   
+  
 
 
   #web specific

@@ -1,3 +1,4 @@
+import 'package:ecommerce_admin_panel/common/widgets/loaders/circular_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../common/widgets/loaders/animation_loader.dart';
@@ -48,6 +49,16 @@ class danFullScreenLoader {
         ),
       );
     }) ;
+  }
+
+  static void popUpCircular()
+  {
+    Get.defaultDialog(
+      title: '',
+      onWillPop: () async => false,
+      content: danCircularLoader(),
+      backgroundColor: Colors.transparent
+    );
   }
 
 

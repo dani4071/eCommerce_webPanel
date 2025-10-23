@@ -5,6 +5,7 @@ import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../controller/category/category_controller.dart';
 import '../table/data_table.dart';
 import '../widgets/table_header.dart';
 
@@ -14,6 +15,7 @@ class categoriesTabletScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(categoryController());
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -33,7 +35,12 @@ class categoriesTabletScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     // Table Header
-                    danTableHeader(buttonText: 'Create New Category', onPressed: ()=> Get.toNamed(danRoutes.createCategory),),
+                    danTableHeader(
+                      buttonText: 'Create New Category',
+                      onPressed: () => Get.toNamed(danRoutes.createCategory),
+                      searchController: controller.searchTextController,
+                      searchOnChanged: (query)=> controller.searchQuery(query),
+                    ),
                     SizedBox(height: danSizes.spacebtwItems,),
 
 

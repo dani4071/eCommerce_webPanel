@@ -56,20 +56,29 @@ class danPaginatedDataTable extends StatelessWidget {
       height: tableHeight,
       child: PaginatedDataTable2(
         source: source,
+
+        // Columns & Rows
         columns: columns,
         columnSpacing: 12,
         minWidth: minWidth,
         dividerThickness: 0,
         horizontalMargin: 12,
         rowsPerPage: rowsPerPage,
-        showFirstLastButtons: true,
-        showCheckboxColumn: true,
-        sortAscending: sortAscending,
-        onPageChanged: onPageChanged,
         dataRowHeight: dataRowHeight,
+
+
+        // Checkbox
+        showCheckboxColumn: true,
+
+
+        // Pagination
+        showFirstLastButtons: true,
+        onPageChanged: onPageChanged,
         renderEmptyRowsInTheEnd: false,
-        // onRowsPerPageChanged: (noOfRows) {},
-        sortColumnIndex: sortColumnIndex,
+        onRowsPerPageChanged: (noOfRows) {},
+
+
+        // Header Design
         headingTextStyle: Theme.of(context).textTheme.titleMedium,
         headingRowColor: WidgetStateProperty.resolveWith((states) => danColors.primaryBackground),
         empty: danAnimationLoaderWidget(text: 'Nothing Found', animation: danImage.loadingAnimation,),
@@ -80,6 +89,10 @@ class danPaginatedDataTable extends StatelessWidget {
           )
         ),
 
+
+        // Sorting
+        sortColumnIndex: sortColumnIndex,
+        sortAscending: sortAscending,
         sortArrowBuilder: (bool ascending, bool sorted) {
           if (sorted) {
             return Icon(ascending ? Iconsax.arrow_up_3 : Iconsax.arrow_down, size: danSizes.iconsm,);

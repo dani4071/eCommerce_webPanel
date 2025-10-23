@@ -4,6 +4,7 @@ import 'package:ecommerce_admin_panel/features/shop/screens/category/edit_catego
 import 'package:ecommerce_admin_panel/features/shop/screens/category/edit_category/responsive_screens/edit_category_mobile.dart';
 import 'package:ecommerce_admin_panel/features/shop/screens/category/edit_category/responsive_screens/edit_category_tablet.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 
 class editCategoryScreen extends StatelessWidget {
@@ -12,7 +13,8 @@ class editCategoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final category = categoryModel(id: '', name: '', image: '');
+    final category = Get.arguments;
+    // final category = categoryModel(id: '', name: '', image: '');
 
     return danSiteTemplate(
       desktop: editCategoryDesktopScreen(category: category),

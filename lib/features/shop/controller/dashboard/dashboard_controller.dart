@@ -24,6 +24,7 @@ class dashboardController extends GetxController {
       totalAmount: 265,
       orderDate: DateTime(2024, 5, 20),
       deliveryDate: DateTime(2024, 5, 20),
+      items: [],
     ),
     OrderModel(
       id: 'CWT0013',
@@ -31,6 +32,7 @@ class dashboardController extends GetxController {
       totalAmount: 333,
       orderDate: DateTime(2024, 5, 20),
       deliveryDate: DateTime(2024, 5, 21),
+      items: [],
     ),
     OrderModel(
       id: 'CWT0014',
@@ -38,6 +40,7 @@ class dashboardController extends GetxController {
       totalAmount: 432,
       orderDate: DateTime(2024, 5, 19),
       deliveryDate: DateTime(2024, 5, 28),
+      items: [],
     ),
     OrderModel(
       id: 'CWT0015',
@@ -45,6 +48,7 @@ class dashboardController extends GetxController {
       totalAmount: 11,
       orderDate: DateTime(2024, 5, 21),
       deliveryDate: DateTime(2024, 5, 2),
+      items: [],
     ),
     OrderModel(
       id: 'CWT0016',
@@ -52,6 +56,7 @@ class dashboardController extends GetxController {
       totalAmount: 12,
       orderDate: DateTime(2024, 5, 13),
       deliveryDate: DateTime(2024, 5, 22),
+      items: [],
     ),
   ];
 
