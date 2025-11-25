@@ -12,7 +12,6 @@ class categoryTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(categoryController());
     return Obx(() {
-
       // this was a cheap trick done so that the page has to redraw when you start seaching
       Text(controller.filteredItems.length.toString());
       Text(controller.selectedRows.length.toString());
@@ -26,10 +25,11 @@ class categoryTable extends StatelessWidget {
             onSort: (columnIndex, ascending) =>
                 controller.sortByName(columnIndex, ascending),
           ),
-          DataColumn2(
-            label: Text('Parent Category'),
-            onSort: (columnIndex, ascending) => controller.sortByName(columnIndex, ascending),
-          ),
+          // DataColumn2(
+          //   label: Text('Parent Category'),
+          //   onSort: (columnIndex, ascending) => controller.sortByName(columnIndex, ascending),
+          // ),
+          DataColumn2(label: Text('Parent Category')),
           DataColumn2(label: Text('Featured')),
           DataColumn2(label: Text('Date')),
           DataColumn2(label: Text('Action'), fixedWidth: 100),

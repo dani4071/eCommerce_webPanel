@@ -6,6 +6,8 @@ import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import '../../../../../../common/widgets/loaders/loader.dart';
+import '../../../../controller/product/product_controller.dart';
 import '../table/products_table.dart';
 
 
@@ -15,6 +17,7 @@ class productsTabletScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(productController());
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -27,18 +30,27 @@ class productsTabletScreen extends StatelessWidget {
               danBreadCrumbsWithHeading(heading: 'Products', breadcrumbItems: ['Products']),
               SizedBox(height: danSizes.spacebtwItems,),
 
-              danCircularContainer(
-                child: Column(
-                  children: [
-                    // Table Header
-                    danTableHeader(buttonText: 'Add Products', onPressed: () => Get.toNamed(danRoutes.createProducts),),
-                    SizedBox(height: danSizes.spacebtwItems,),
+              Obx(
+                (){
+                  if(controller.isLoading.value) return danLoaderAnimation();
+
+                  return danCircularContainer(
+                  child: Column(
+                    children: [
+                      // Table Header
+                      danTableHeader(
+                        buttonText: 'Create Product',
+                        onPressed: () => Get.toNamed(danRoutes.createProduct),
+                        searchOnChanged: (query) => controller.searchQuery(query),
+                      ),
+                      SizedBox(height: danSizes.spacebtwItems,),
 
 
-                    // Table
-                    productsTable(),
-                  ],
-                ),
+                      // Table
+                      productsTable(),
+                    ],
+                  ),
+                );}
               )
             ],
           ),

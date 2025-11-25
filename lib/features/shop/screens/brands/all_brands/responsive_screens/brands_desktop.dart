@@ -1,5 +1,8 @@
 import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
 import 'package:ecommerce_admin_panel/common/widgets/breadcrumbs/breadcrumbs_with_heading.dart';
+import 'package:ecommerce_admin_panel/common/widgets/loaders/loader.dart';
+import 'package:ecommerce_admin_panel/common/widgets/loaders/snackbar.dart';
+import 'package:ecommerce_admin_panel/features/shop/controller/brand/brand_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/screens/brands/all_brands/widgets/table_header.dart';
 import 'package:ecommerce_admin_panel/routes/routes.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
@@ -12,6 +15,7 @@ class brandDesktopScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(brandController());
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -19,11 +23,12 @@ class brandDesktopScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // BreadCrumbs
-              danBreadCrumbsWithHeading(heading: 'Brands', breadcrumbItems: ['Brands']),
-              SizedBox(height: danSizes.spacebtwItems,),
-
+              danBreadCrumbsWithHeading(
+                heading: 'Brands',
+                breadcrumbItems: ['Brands'],
+              ),
+              SizedBox(height: danSizes.spacebtwItems),
 
               // Table Body
 
@@ -32,17 +37,24 @@ class brandDesktopScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     // Table Header
-                    danTableHeader(buttonText: 'Create New Brands', onPressed: ()=> Get.toNamed(danRoutes.createBrand),),
-                    SizedBox(height: danSizes.spacebtwItems,),
+                    danTableHeader(
+                      buttonText: 'Create New Brands',
+                      onPressed: () => Get.toNamed(danRoutes.createBrand),
+                      searchOnChanged: (query) => controller.searchQuery(query),
+                    ),
+                    SizedBox(height: danSizes.spacebtwItems),
 
-
-                    brandTable(),
+                    Obx(() {
+                      // show loader
+                      if (controller.isLoading.value)
+                        return danLoaderAnimation();
+                      return brandTable();
+                    }),
                   ],
                 ),
               ),
             ],
           ),
-
         ),
       ),
     );

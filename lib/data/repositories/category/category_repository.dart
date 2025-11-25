@@ -12,7 +12,8 @@ class categoryRepository extends GetxController {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
   // Get all categories from the categories collection
-  Future<List<categoryModel>> getAllCategories() async {
+  Future<List<categoryModel>> getAllCategories() async
+  {
     try {
       final snapshot = await _db.collection('Categories').get();
       final result = snapshot.docs.map((doc) => categoryModel.fromSnapshot(doc)).toList();

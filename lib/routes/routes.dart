@@ -61,8 +61,8 @@ class danRoutes {
   static const editBanner = '/editBanners';
 
   static const products = '/products';
-  static const createProducts = '/createProducts';
-  static const editProducts = '/editProducts';
+  static const createProduct = '/createProducts';
+  static const editProduct = '/editProducts';
 
   static const customers = '/customers';
   static const createCustomers = '/createCustomer';

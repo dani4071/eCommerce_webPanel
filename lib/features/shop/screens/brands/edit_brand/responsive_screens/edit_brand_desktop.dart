@@ -30,7 +30,7 @@ class editBrandDesktopScreen extends StatelessWidget {
 
 
               // Form
-              editBrandForm(),
+              editBrandForm(brand: brand,),
 
             ],
           ),

@@ -3,9 +3,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class bannerModel {
   String? id;
-  final String imageUrl;
-  final String targetScreen;
-  final bool active;
+  String imageUrl;
+  String targetScreen;
+  bool active;
 
 
   bannerModel({
@@ -23,9 +23,9 @@ class bannerModel {
   /// parsing some values manually as i cant figure out how to get the other information
   Map<String, dynamic> toJson() {
     return {
-      'imageUrl': imageUrl,
-      'targetScreen': targetScreen,
-      'active': active,
+      'ImageUrl': imageUrl,
+      'TargetScreen': targetScreen,
+      'Active': active,
     };
   }
 
@@ -40,9 +40,9 @@ class bannerModel {
       // Map JSON Record to the model
       return bannerModel(
         id: document.id,
-        imageUrl: data['imageUrl'] ?? '',
-        targetScreen: data['targetScreen'] ?? '',
-        active: data['active'] ?? '',
+        imageUrl: data['ImageUrl'] ?? '',
+        targetScreen: data['TargetScreen'] ?? '',
+        active: data['Active'] ?? '',
       );
     } else {
       return bannerModel.empty();

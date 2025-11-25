@@ -21,9 +21,9 @@ class editBannerScreen extends StatelessWidget {
     final banner = Get.arguments;
 
     return danSiteTemplate(
-      desktop: editBannerDesktopScreen(),
-      tablet: editBannerTabletScreen(),
-      mobile: editBannerMobileScreen(),
+      desktop: editBannerDesktopScreen(banner: banner,),
+      tablet: editBannerTabletScreen(banner: banner,),
+      mobile: editBannerMobileScreen(banner: banner,),
     );
   }
 }

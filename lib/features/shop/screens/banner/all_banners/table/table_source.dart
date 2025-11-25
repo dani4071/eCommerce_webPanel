@@ -1,5 +1,6 @@
 import 'package:data_table_2/data_table_2.dart';
 import 'package:ecommerce_admin_panel/common/widgets/images/danRounded_image.dart';
+import 'package:ecommerce_admin_panel/features/shop/controller/banner/banner_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/screens/category/all_categories/widgets/table_action_icon_button.dart';
 import 'package:ecommerce_admin_panel/routes/routes.dart';
 import 'package:ecommerce_admin_panel/utils/constants/colors.dart';
@@ -13,9 +14,16 @@ import '../../../../models/banner_model.dart';
 
 
 class bannersRow extends DataTableSource {
+
+  final controller = bannerController.instance;
+
   @override
   DataRow? getRow(int index) {
+    final banner = controller.filteredItems[index];
     return DataRow2(
+      selected: controller.selectedRows[index],
+      onTap: () => Get.toNamed(danRoutes.editBanner, arguments: banner),
+      onSelectChanged: (value) => controller.selectedRows[index] = value ?? false,
       cells: [
         DataCell(
             Row(
@@ -24,8 +32,8 @@ class bannersRow extends DataTableSource {
                   width: 180,
                   height: 100,
                   padding: danSizes.sm,
-                  image: danImage.t2AppLogo,
-                  imageType: ImageType.asset,
+                  image: banner.imageUrl,
+                  imageType: ImageType.network,
                   borderRadius: danSizes.borderRadiusMd,
                   backgroundColor: danColors.primaryBackground,
                 ),
@@ -33,12 +41,12 @@ class bannersRow extends DataTableSource {
             )
         ),
 
-        DataCell(Text('Shop')),
-        DataCell(Icon(Iconsax.eye, color: danColors.primary,)),
+        DataCell(Text(controller.formatRoute(banner.targetScreen))),
+        DataCell(banner.active ? Icon(Iconsax.eye, color: danColors.primary,) : Icon(Iconsax.eye_slash)),
         DataCell(
             danTableActionbuttons(
-              onEditPressed: () => Get.toNamed(danRoutes.editBanner, arguments: bannerModel(imageUrl: '', targetScreen: '', active: false)),
-              onDeletePressed: () {},
+              onEditPressed: () => Get.toNamed(danRoutes.editBanner, arguments: banner),
+              onDeletePressed: () => controller.confirmAndDeleteItem(banner),
             )
 
         )
@@ -50,10 +58,10 @@ class bannersRow extends DataTableSource {
   bool get isRowCountApproximate => false;
 
   @override
-  int get rowCount => 10;
+  int get rowCount => controller.filteredItems.length;
 
   @override
-  int get selectedRowCount => 0;
+  int get selectedRowCount => controller.selectedRows.where((selected) => selected).length;
 
 
 

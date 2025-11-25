@@ -8,6 +8,8 @@ import 'package:ecommerce_admin_panel/features/shop/screens/category/edit_catego
 import 'package:ecommerce_admin_panel/features/shop/screens/category/edit_category/responsive_screens/edit_category_mobile.dart';
 import 'package:ecommerce_admin_panel/features/shop/screens/category/edit_category/responsive_screens/edit_category_tablet.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 
 class editBrandScreen extends StatelessWidget {
@@ -16,7 +18,7 @@ class editBrandScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final brand = brandModel(id: '', name: '', image: '');
+    final brand = Get.arguments;
 
     return danSiteTemplate(
       desktop: editBrandDesktopScreen(brand: brand),

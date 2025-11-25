@@ -54,8 +54,8 @@ class danAppRoutes {
 
     // Products
     GetPage(name: danRoutes.products, page: ()=> productsScreen(), middlewares: [danRouteMiddleware()]),
-    GetPage(name: danRoutes.createProducts, page: ()=> createProductScreen(), middlewares: [danRouteMiddleware()]),
-    GetPage(name: danRoutes.editProducts, page: ()=> editProductScreen(), middlewares: [danRouteMiddleware()]),
+    GetPage(name: danRoutes.createProduct, page: ()=> createProductScreen(), middlewares: [danRouteMiddleware()]),
+    GetPage(name: danRoutes.editProduct, page: ()=> editProductScreen(), middlewares: [danRouteMiddleware()]),
 
 
 

@@ -30,7 +30,7 @@ class editBrandMobileScreen extends StatelessWidget {
 
 
               // Form
-              editBrandForm(),
+              editBrandForm(brand: brand,),
 
             ],
           ),

@@ -1,11 +1,14 @@
 import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
 import 'package:ecommerce_admin_panel/common/widgets/choice_chip/choice_chip.dart';
 import 'package:ecommerce_admin_panel/common/widgets/uploader/image_uploader.dart';
+import 'package:ecommerce_admin_panel/data/repositories/category/create_category_controller.dart';
+import 'package:ecommerce_admin_panel/features/shop/controller/category/category_controller.dart';
 import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:ecommerce_admin_panel/utils/constants/image_strings.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:ecommerce_admin_panel/utils/validator/validation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 
@@ -14,11 +17,13 @@ class createBrandForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(createbrandController());
     return danCircularContainer(
       width: 500,
       backgroundColor: Colors.pink,
       padding: EdgeInsets.all(danSizes.defaultSpace),
       child: Form(
+        key: controller.formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -33,6 +38,7 @@ class createBrandForm extends StatelessWidget {
 
             // Name Text
             TextFormField(
+              controller: controller.name,
               validator: (value) =>
                   danValidator.validateEmptyText('Name', value),
               decoration: InputDecoration(labelText: 'Brand Name',
@@ -43,41 +49,43 @@ class createBrandForm extends StatelessWidget {
             Text('Select Categories', style: Theme.of(context).textTheme.titleMedium,),
             SizedBox(height: danSizes.spacebtwInputFields / 2,),
 
-            Wrap(
-              spacing: danSizes.sm,
-              children: [
-                Padding(
+            Obx(()=> Wrap(
+                spacing: danSizes.sm,
+                children: categoryController.instance.allItems.map((element) => Padding(
                   padding: EdgeInsets.only(bottom: danSizes.sm),
-                  child: danChoiceChip(text: "Shoes", selected: true, onSelected: (value) {},),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(bottom: danSizes.sm),
-                  child: danChoiceChip(text: "Track Suits", selected: true, onSelected: (value) {},),
-                ),
-              ],
+                  child: danChoiceChip(
+                    text:  element.name,
+                    selected: controller.selectedCategories.contains(element),
+                    onSelected: (value) => controller.toggleSelection(element),
+                  ),
+                )).toList(),
+              ),
             ),
 
             SizedBox(height: danSizes.spacebtwInputFields * 2,),
-            danImageUploader(
-              width: 80,
-              height: 80,
-              bottom: 0,
-              image: danImage.galleryPhoto,
-              imageType: ImageType.asset,
-              onIconButtonPressed: () {},
+            Obx(
+              ()=> danImageUploader(
+                width: 80,
+                height: 80,
+                image: controller.imageURL.value.isNotEmpty ? controller.imageURL.value : danImage.tAppLogo,
+                imageType: controller.imageURL.value.isNotEmpty ? ImageType.network : ImageType.asset,
+                onIconButtonPressed: () => controller.pickImage(),
+              ),
             ),
             SizedBox(height: danSizes.spacebtwInputFields,),
 
-            CheckboxMenuButton(
-              value: true,
-              onChanged: (value) {},
-              child: Text('Featured'),
+            Obx(
+              () => CheckboxMenuButton(
+                value: controller.isFeatured.value,
+                onChanged: (value) =>  controller.isFeatured.value = value ?? false,
+                child: Text('Featured'),
+              ),
             ),
             SizedBox(height: danSizes.spacebtwInputFields * 2,),
 
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(onPressed: () {}, child: Text('Create')),
+              child: ElevatedButton(onPressed: () => controller.createBrand(), child: Text('Create')),
             ),
 
 
