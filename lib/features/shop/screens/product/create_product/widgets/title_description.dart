@@ -1,7 +1,9 @@
 import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
+import 'package:ecommerce_admin_panel/features/shop/controller/product/create_product_controller.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:ecommerce_admin_panel/utils/validator/validation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 
 class productTitleAndDescription extends StatelessWidget {
@@ -9,8 +11,13 @@ class productTitleAndDescription extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final controller = Get.put(createProductController());
+
     return danCircularContainer(
+      backgroundColor: Colors.red,
       child: Form(
+        key: controller.titleDescriptionFormKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -22,6 +29,7 @@ class productTitleAndDescription extends StatelessWidget {
 
             // product Title Input Field
             TextFormField(
+              controller: controller.title,
               validator: (value) => danValidator.validateEmptyText('Product Title', value),
               decoration: InputDecoration(labelText: 'Product Title'),
             ),
@@ -34,6 +42,7 @@ class productTitleAndDescription extends StatelessWidget {
               child: TextFormField(
                 expands: true,
                 maxLines: null,
+                controller: controller.description,
                 textAlign: TextAlign.start,
                 keyboardType: TextInputType.multiline,
                 textAlignVertical: TextAlignVertical.top,

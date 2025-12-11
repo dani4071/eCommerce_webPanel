@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 class orderItems extends StatelessWidget {
   const orderItems({super.key, required this.order});
 
-  final OrderModel order;
+  final orderModel order;
 
   @override
   Widget build(BuildContext context) {
@@ -79,8 +79,7 @@ class orderItems extends StatelessWidget {
                   ),
                   SizedBox(
                     width: danDeviceUtils.isMobileScreen(context) ? danSizes.xl * 1.4 : danSizes.xl * 2,
-                    // child: Text('\$${item.totalAmount}', style: Theme.of(context).textTheme.bodyLarge,),
-                    child: Text('\$${item.quantity}', style: Theme.of(context).textTheme.bodyLarge,),
+                    child: Text('\$${item.totalAmount}', style: Theme.of(context).textTheme.bodyLarge,),
                   )
                 ],
               );
@@ -104,6 +103,7 @@ class orderItems extends StatelessWidget {
                 ),
                 SizedBox(height: danSizes.spacebtwItems,),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Discount', style: Theme.of(context).textTheme.titleLarge,),
                     Text('\$0.00', style: Theme.of(context).textTheme.titleLarge,),
@@ -112,20 +112,22 @@ class orderItems extends StatelessWidget {
 
                 SizedBox(height: danSizes.spacebtwItems,),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Shipping', style: Theme.of(context).textTheme.titleLarge,),
                     Text(
-                      '\$${danPricingCalculator.calculateShippingCost(subTotal, '')}',
+                      '\$${order.shippingCost.toStringAsFixed(2)}',
                       style: Theme.of(context).textTheme.titleLarge,
                     )
                   ],
                 ),
                 SizedBox(height: danSizes.spacebtwItems,),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Tax', style: Theme.of(context).textTheme.titleLarge,),
                     Text(
-                      '\$${danPricingCalculator.calculateTax(subTotal, '')}',
+                      '\$${order.taxCost.toStringAsFixed(2)}',
                       style: Theme.of(context).textTheme.titleLarge,
                     )
                   ],
@@ -134,10 +136,11 @@ class orderItems extends StatelessWidget {
                 Divider(),
                 SizedBox(height: danSizes.spacebtwItems,),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Total', style: Theme.of(context).textTheme.titleLarge,),
                     Text(
-                      '\$${danPricingCalculator.calculateTotalPrice(subTotal, '')}',
+                      '\$${order.totalAmount.toStringAsFixed(2)}',
                       style: Theme.of(context).textTheme.titleLarge,
                     )
                   ],

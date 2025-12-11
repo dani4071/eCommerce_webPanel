@@ -4,6 +4,7 @@ import 'package:ecommerce_admin_panel/routes/routes.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../../data/model/user_model.dart';
 import '../widgets/customer_info.dart';
 import '../widgets/customer_orders.dart';
 import '../widgets/shipping_address.dart';
@@ -11,7 +12,7 @@ import '../widgets/shipping_address.dart';
 class customerDetailsMobileScreen extends StatelessWidget {
   const customerDetailsMobileScreen({super.key, required this.customer});
 
-  final userModel customer;
+  final UserModel customer;
 
   @override
   Widget build(BuildContext context) {

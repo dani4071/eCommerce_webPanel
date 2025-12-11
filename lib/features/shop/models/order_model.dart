@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:ecommerce_admin_panel/utils/helpers/helper_functions.dart';
 
 import '../../../utils/constants/enums.dart';
@@ -62,36 +64,46 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 // import 'package:e_commerce_app/src/utils/helpers/helper_functions.dart';
 //
 // import 'address_model.dart';
+import 'address_model.dart';
 import 'cart_item_model.dart';
 
-class OrderModel {
+class orderModel {
   final String id;
+  final String docId;
   final String userId;
-  final OrderStatus status;
+  OrderStatus status;
   final double totalAmount;
+  final double shippingCost;
+  final double taxCost;
   final DateTime orderDate;
   final String paymentMethod;
-
-  // final AddressModel? address;
+  final addressModel? shippingAddress;
+  final addressModel? billingAddress;
   final DateTime? deliveryDate;
-  final List<CartItemModel> items;
+  final List<cartItemModel> items;
+  final bool billingAddressSameAsShipping;
 
-  OrderModel({
+  orderModel({
     required this.id,
     this.userId = '',
+    this.docId = '',
     required this.status,
     required this.items,
     required this.totalAmount,
+    required this.shippingCost,
+    required this.taxCost,
     required this.orderDate,
-    this.paymentMethod = 'Paypal',
-    // this.address,
+    this.paymentMethod = 'Cash on Delivery',
+    this.billingAddress,
+    this.shippingAddress,
     this.deliveryDate,
+    this.billingAddressSameAsShipping = true,
   });
 
   String get formattedOrderDate =>
       danHelperFunction.getFormattedDate(orderDate);
 
-  String get formattedDeliveryDat => deliveryDate != null
+  String get formattedDeliveryDate => deliveryDate != null
       ? danHelperFunction.getFormattedDate(deliveryDate!)
       : '';
 
@@ -101,41 +113,58 @@ class OrderModel {
       ? 'Shipment on the way'
       : 'Processing';
 
+
+  static orderModel empty() => orderModel(
+    id: '',
+    items: [],
+    orderDate: DateTime.now(),
+    status: OrderStatus.pending,
+    totalAmount: 0,
+    shippingCost: 0,
+    taxCost: 0,
+  );
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'userId': userId,
       'status': status.toString(),
       'totalAmount': totalAmount,
+      'shippingCost': shippingCost,
+      'taxCost': taxCost,
       'orderDate': orderDate,
       'paymentMethod': paymentMethod,
-      // 'address': address?.toJson(),
+      'billingAddress': billingAddress?.toJson(),
+      'shippingAddress': billingAddress?.toJson(),
       'deliveryDate': deliveryDate,
+      'billingAddressSameAsShipping': billingAddressSameAsShipping,
       //// the below takes each item and maps them into the cartModel ---------video 52----- 27:13
       'items': items.map((item) => item.toJson()).toList(),
       // convert cartModel to map
     };
   }
 
-  factory OrderModel.fromSnapshot(DocumentSnapshot snapshot) {
+  factory orderModel.fromSnapshot(DocumentSnapshot snapshot) {
     final data = snapshot.data() as Map<String, dynamic>;
 
-    return OrderModel(
-      id: data['id'] as String,
-      userId: data['userId'] as String,
-      status: OrderStatus.values.firstWhere(
-        (e) => e.toString() == data['status'],
-      ),
-      totalAmount: data['totalAmount'] as double,
-      orderDate: (data['orderDate'] as Timestamp).toDate(),
-      paymentMethod: data['paymentMethod'] as String,
-      // address: AddressModel.fromMap(data['address'] as Map<String, dynamic>),
-      deliveryDate: data['deliveryDate'] == null
-          ? null
-          : (data['deliveryDate'] as Timestamp).toDate(),
-      items: (data['items'] as List<dynamic>)
-          .map((itemData) => CartItemModel.fromJson(itemData as Map<String, dynamic>),)
-          .toList(),
+    return orderModel(
+      docId: snapshot.id,
+      id: data.containsKey('id') ? data['id'] as String : '',
+      userId: data.containsKey('userId') ? data['userId'] as String : '',
+      status: data.containsKey('status') ? OrderStatus.values.firstWhere((e) => e.toString() == data['status']) : OrderStatus.pending,
+      // Default status
+      totalAmount: data.containsKey('totalAmount') ? data['totalAmount'] as double : 0.0,
+      shippingCost: data.containsKey('shippingCost') ? (data['shippingCost'] as num).toDouble() : 0.0,
+      taxCost: data.containsKey('taxCost') ? (data['taxCost'] as num).toDouble() : 0.0,
+      orderDate: data.containsKey('orderDate') ? (data['orderDate'] as Timestamp).toDate() : DateTime.now(),
+      // Default to current time
+      paymentMethod: data.containsKey('paymentMethod') ? data['paymentMethod'] as String : '',
+      billingAddressSameAsShipping: data.containsKey('billingAddressSameAsShipping') ? data['billingAddressSameAsShipping'] as bool : true,
+      // billingAddress: data.containsKey('billingAddress') ? addressModel.fromMap(data['billingAddress'] as Map<String, dynamic>) : addressModel.empty(),
+      billingAddress: data.containsKey('address') ? addressModel.fromMap(data['address'] as Map<String, dynamic>) : addressModel.empty(),
+      shippingAddress: data.containsKey('shippingAddress') ? addressModel.fromMap(data['shippingAddress'] as Map<String, dynamic>) : addressModel.empty(),
+      deliveryDate: data.containsKey('deliveryDate') && data['deliveryDate'] != null ? (data['deliveryDate'] as Timestamp).toDate() : null,
+      items: data.containsKey('items') ? (data['items'] as List<dynamic>).map((itemData) => cartItemModel.fromJson(itemData as Map<String, dynamic>)).toList() : [],
     );
   }
 }

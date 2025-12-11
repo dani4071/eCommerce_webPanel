@@ -6,14 +6,9 @@ class productCategoryModel {
 
   productCategoryModel({required this.categoryId, required this.productId});
 
-
   Map<String, dynamic> toJson() {
-    return {
-      'categoryId': categoryId,
-      'productId': productId,
-    };
+    return {'categoryId': categoryId, 'productId': productId};
   }
-
 
   factory productCategoryModel.fromSnapshot(DocumentSnapshot snapshot) {
     final data = snapshot.data() as Map<String, dynamic>;

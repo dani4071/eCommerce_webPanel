@@ -3,6 +3,9 @@ import 'package:ecommerce_admin_panel/common/widgets/breadcrumbs/breadcrumbs_wit
 import 'package:ecommerce_admin_panel/features/shop/screens/banner/all_banners/widgets/table_header.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../../../../../common/widgets/loaders/circular_loader.dart';
+import '../../../../controller/customer/customer_controller.dart';
 import '../table/data_table.dart';
 
 class customersMobileScreen extends StatelessWidget {
@@ -10,6 +13,7 @@ class customersMobileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(customerController());
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -18,24 +22,34 @@ class customersMobileScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // BreadCrumbs
-              danBreadCrumbsWithHeading(heading: 'Customers', breadcrumbItems: ['Customers']),
-              SizedBox(height: danSizes.spacebtwItems,),
-
+              danBreadCrumbsWithHeading(
+                heading: 'Customers',
+                breadcrumbItems: ['Customers'],
+              ),
+              SizedBox(height: danSizes.spacebtwItems),
 
               danCircularContainer(
                 child: Column(
                   children: [
                     // Table Header
-                    danTableHeader(showLeftWidget: false,),
-                    SizedBox(height: danSizes.spacebtwItems,),
-
+                    danTableHeader(
+                      showLeftWidget: false,
+                      searchController: controller.searchTextController,
+                      searchOnChanged: (query) => controller.searchQuery(query),
+                    ),
+                    SizedBox(height: danSizes.spacebtwItems),
 
                     // Table
-                    customerTable(),
+                    Obx(() {
+                      // show loader
+                      if (controller.isLoading.value)
+                        return const danCircularLoader();
 
+                      return customerTable();
+                    }),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),

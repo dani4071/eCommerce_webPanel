@@ -1,5 +1,7 @@
 import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
 import 'package:ecommerce_admin_panel/common/widgets/breadcrumbs/breadcrumbs_with_heading.dart';
+import 'package:ecommerce_admin_panel/features/shop/controller/product/create_product_controller.dart';
+import 'package:ecommerce_admin_panel/features/shop/controller/product/edit_product_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/models/product_model.dart';
 import 'package:ecommerce_admin_panel/routes/routes.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
@@ -7,6 +9,7 @@ import 'package:ecommerce_admin_panel/utils/device/device_utility.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../controller/product/product_image_controller.dart';
 import '../widgets/additional_images.dart';
 import '../widgets/attributes_widget.dart';
 import '../widgets/bottom_navigation_widget.dart';
@@ -28,8 +31,9 @@ class editProductDesktopScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = productImageController.instance;
     return Scaffold(
-      bottomNavigationBar: productBottomNavigationButtons(),
+      bottomNavigationBar: productBottomNavigationButtons(product: product,),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(danSizes.defaultSpace),
@@ -39,8 +43,8 @@ class editProductDesktopScreen extends StatelessWidget {
               // Breadcrumbs
               danBreadCrumbsWithHeading(
                 returnToPreviousScreen: true,
-                heading: 'Create Product',
-                breadcrumbItems: [danRoutes.categories, 'Create Product'],
+                heading: 'Edit Product',
+                breadcrumbItems: [danRoutes.categories, 'Edit Product'],
               ),
               SizedBox(height: danSizes.spacebtwsections),
 
@@ -110,9 +114,9 @@ class editProductDesktopScreen extends StatelessWidget {
                               SizedBox(height: danSizes.spacebtwItems,),
 
                               productAddictionImages(
-                                additionalProductImagesURLs: RxList<String>.empty(),
-                                onTapToAddImage: () {},
-                                onTapToRemoveImage: (index){},
+                                additionalProductImagesURLs: controller.additionalProductImagesUrls,
+                                onTapToAddImage: () => controller.selectMultipleProductImages(),
+                                onTapToRemoveImage: (index) => controller.removeImage(index),
                               ),
                             ],
                           ),
@@ -124,7 +128,7 @@ class editProductDesktopScreen extends StatelessWidget {
                         SizedBox(height: danSizes.spacebtwsections,),
 
                         // product categories
-                        productCategories(),
+                        productCategories(product: product,),
                         SizedBox(height: danSizes.spacebtwsections,),
 
                         // product visibility

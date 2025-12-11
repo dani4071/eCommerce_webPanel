@@ -13,7 +13,7 @@ class orderDetailsMobileScreen extends StatelessWidget {
   const orderDetailsMobileScreen({super.key, required this.order});
 
 
-  final OrderModel order;
+  final orderModel order;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +61,7 @@ class orderDetailsMobileScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         // customer info
-                        orderCustomer(),
+                        orderCustomer(order: order,),
                         SizedBox(height: danSizes.spacebtwsections,),
                       ],
                     ),

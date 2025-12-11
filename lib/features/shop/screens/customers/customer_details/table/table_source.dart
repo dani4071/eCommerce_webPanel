@@ -18,7 +18,7 @@ import 'package:iconsax/iconsax.dart';
 class customerOrderRows extends DataTableSource {
   @override
   DataRow? getRow(int index) {
-    final order = OrderModel(id: 'id', totalAmount: 235.5, status: OrderStatus.shipped, orderDate: DateTime.now(), items: []);
+    final order = orderModel(id: 'id', totalAmount: 235.5, status: OrderStatus.shipped, orderDate: DateTime.now(), items: [], shippingCost: 0.0, taxCost: 0.0);
     const totalAmount = '2545.3';
     return DataRow2(
       selected: false,

@@ -5,7 +5,7 @@ import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:ecommerce_admin_panel/utils/device/device_utility.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../../../../controller/product/product_image_controller.dart';
 import '../widgets/additional_images.dart';
 import '../widgets/attributes_widget.dart';
 import '../widgets/bottom_navigation_widget.dart';
@@ -24,6 +24,9 @@ class createProductDesktopScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final controller = Get.put(productImageController());
+
     return Scaffold(
       bottomNavigationBar: productBottomNavigationButtons(),
       body: SingleChildScrollView(
@@ -56,6 +59,7 @@ class createProductDesktopScreen extends StatelessWidget {
 
                         // Stock & Pricing.
                         danCircularContainer(
+                          backgroundColor: Colors.purple,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -106,9 +110,9 @@ class createProductDesktopScreen extends StatelessWidget {
                               SizedBox(height: danSizes.spacebtwItems,),
 
                               productAddictionImages(
-                                additionalProductImagesURLs: RxList<String>.empty(),
-                                onTapToAddImage: () {},
-                                onTapToRemoveImage: (index){},
+                                additionalProductImagesURLs: controller.additionalProductImagesUrls,
+                                onTapToAddImage: () => controller.selectMultipleProductImages(),
+                                onTapToRemoveImage: (index) => controller.removeImage(index),
                               ),
                             ],
                           ),

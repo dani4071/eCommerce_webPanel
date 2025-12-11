@@ -17,46 +17,56 @@ class dashboardController extends GetxController {
 
 
 
-  static final List<OrderModel> orders = [
-    OrderModel(
+  static final List<orderModel> orders = [
+    orderModel(
       id: 'CWT0012',
       status: OrderStatus.delivered,
       totalAmount: 265,
       orderDate: DateTime(2024, 5, 20),
       deliveryDate: DateTime(2024, 5, 20),
       items: [],
+      shippingCost: 1.0,
+      taxCost: 2.0,
     ),
-    OrderModel(
+    orderModel(
       id: 'CWT0013',
       status: OrderStatus.shipped,
       totalAmount: 333,
       orderDate: DateTime(2024, 5, 20),
       deliveryDate: DateTime(2024, 5, 21),
       items: [],
+      shippingCost: 1.0,
+      taxCost: 2.0,
     ),
-    OrderModel(
+    orderModel(
       id: 'CWT0014',
       status: OrderStatus.shipped,
       totalAmount: 432,
       orderDate: DateTime(2024, 5, 19),
       deliveryDate: DateTime(2024, 5, 28),
       items: [],
+      shippingCost: 1.0,
+      taxCost: 2.0,
     ),
-    OrderModel(
+    orderModel(
       id: 'CWT0015',
       status: OrderStatus.pending,
       totalAmount: 11,
       orderDate: DateTime(2024, 5, 21),
       deliveryDate: DateTime(2024, 5, 2),
       items: [],
+      shippingCost: 1.0,
+      taxCost: 2.0,
     ),
-    OrderModel(
+    orderModel(
       id: 'CWT0016',
       status: OrderStatus.processing,
       totalAmount: 12,
       orderDate: DateTime(2024, 5, 13),
       deliveryDate: DateTime(2024, 5, 22),
       items: [],
+      shippingCost: 1.0,
+      taxCost: 2.0,
     ),
   ];
 

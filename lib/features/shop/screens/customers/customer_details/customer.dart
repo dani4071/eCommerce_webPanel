@@ -11,6 +11,7 @@ class customerDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final customer = Get.arguments;
+    final customerId = Get.parameters['customersId'];
 
     return danSiteTemplate(
       desktop: customerDetailsDesktopScreen(customer: customer),

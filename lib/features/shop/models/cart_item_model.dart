@@ -1,5 +1,5 @@
 
-class CartItemModel {
+class cartItemModel {
   String productId;
   String title;
   double price;
@@ -10,7 +10,7 @@ class CartItemModel {
   Map<String, String>? selectedVariation;
 
 
-  CartItemModel({
+  cartItemModel({
     required this.productId,
     required this.quantity,
     this.variationId = '',
@@ -22,10 +22,13 @@ class CartItemModel {
 });
 
   /// Empty cart
-  static CartItemModel empty() => CartItemModel(productId: '', quantity: 0);
+  static cartItemModel empty() => cartItemModel(productId: '', quantity: 0);
+
+  /// Calculate Total Amount
+  String get totalAmount => (price * quantity).toStringAsFixed(1);
 
 
-  /// convert a cartitem to a JSON map, so that we can store it in our local storage thats how they intend to archeive cart items
+  /// convert a cartitem to a JSON map, so that we can store it in our local storage that's how they intend to archeive cart items
   /// they, gets the data from the product models and stores it on local storage
   Map<String, dynamic> toJson() {
     return {
@@ -44,8 +47,8 @@ class CartItemModel {
   /// create a cartItem from a JSON map,
 /// same way we've gotten it from the json we convert it into a map back to the cart item model
 
-  factory CartItemModel.fromJson(Map<String, dynamic> json) {
-    return CartItemModel(
+  factory cartItemModel.fromJson(Map<String, dynamic> json) {
+    return cartItemModel(
         productId: json['productId'],
         title: json['title'],
         price: json['price']?.toDouble(),

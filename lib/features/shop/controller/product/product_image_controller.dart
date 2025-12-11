@@ -1,5 +1,6 @@
 import 'package:ecommerce_admin_panel/features/media/controllers/media_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/models/image_model.dart';
+import 'package:ecommerce_admin_panel/features/shop/models/product_variation_model.dart';
 import 'package:get/get.dart';
 
 class productImageController extends GetxController {
@@ -29,6 +30,22 @@ class productImageController extends GetxController {
 
       // update the main image using the selectedImage
       selectedThumbnailImageUrl.value = selectedImage.url;
+    }
+  }
+
+
+  void selectedVariationImage(productVariationModel variation) async
+  {
+    final controller = Get.put(mediaController());
+    List<ImageModel>? selectedImages = await controller.selectedImageFromMedia();
+
+
+    // handle the selected images
+    if(selectedImages != null && selectedImages.isNotEmpty) {
+      // set the selected image to the main image or perform any other action
+      ImageModel selectedImage = selectedImages.first;
+      // upload the main image using the selectedImage
+      variation.image.value = selectedImage.url;
     }
   }
 

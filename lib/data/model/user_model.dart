@@ -1,5 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:ecommerce_admin_panel/features/shop/models/address_model.dart';
+import 'package:ecommerce_admin_panel/features/shop/models/order_model.dart';
 import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
+import 'package:ecommerce_admin_panel/utils/formatters/formatter.dart';
 
 class UserModel {
   final String? id;
@@ -12,6 +15,8 @@ class UserModel {
   AppRole role;
   DateTime? createAt;
   DateTime? updatedAt;
+  List<orderModel>? orders;
+  List<addressModel>? address;
 
   UserModel({
     this.id,
@@ -30,6 +35,11 @@ class UserModel {
   String get fullName => '$firstName $lastName';
 
   /// Helper function to format phone number.
+  String get formattedPhoneNo => danFormatter.formatPhoneNumber(phoneNumber);
+
+  String get formattedDate => danFormatter.formatDate(createAt);
+
+  String get formattedUpdatedAtDate => danFormatter.formatDate(updatedAt);
 
   /// Static function to split full name into first and last name.
   static List<String> nameParts(fullName) => fullName.split(" ");

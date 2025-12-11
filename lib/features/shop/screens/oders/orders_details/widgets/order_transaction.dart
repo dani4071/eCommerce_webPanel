@@ -11,7 +11,7 @@ import 'package:get/get.dart';
 class orderTransaction extends StatelessWidget {
   const orderTransaction({super.key, required this.order,});
 
-  final OrderModel order;
+  final orderModel order;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +28,7 @@ class orderTransaction extends StatelessWidget {
           // Adjust as per your needs
           Row(
             children: [
+
               Expanded(
                 flex: danDeviceUtils.isMobileScreen(context) ? 2 : 1,
                 child: Row(
@@ -35,6 +36,7 @@ class orderTransaction extends StatelessWidget {
                     danRoundedImage(imageType: ImageType.asset, image: danImage.t2AppLogo,),
                     Expanded(
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Payment via ${order.paymentMethod.capitalize}',
                             style: Theme.of(context).textTheme.titleLarge,
@@ -50,6 +52,8 @@ class orderTransaction extends StatelessWidget {
                   ],
                 ),
               ),
+
+
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,6 +63,7 @@ class orderTransaction extends StatelessWidget {
                   ],
                 ),
               ),
+
 
               Expanded(
                 child: Column(

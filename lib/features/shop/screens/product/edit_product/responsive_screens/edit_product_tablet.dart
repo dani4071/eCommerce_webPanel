@@ -28,7 +28,7 @@ class editProductTabletScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: productBottomNavigationButtons(),
+      bottomNavigationBar: productBottomNavigationButtons(product: product,),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(danSizes.defaultSpace),
@@ -123,7 +123,7 @@ class editProductTabletScreen extends StatelessWidget {
                         SizedBox(height: danSizes.spacebtwsections,),
 
                         // product categories
-                        productCategories(),
+                        productCategories(product: product,),
                         SizedBox(height: danSizes.spacebtwsections,),
 
                         // product visibility

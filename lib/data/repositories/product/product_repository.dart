@@ -13,7 +13,8 @@ class productRepository extends GetxController {
   final _db = FirebaseFirestore.instance;
 
   // create product
-  Future<String> createProduct(productModel product) async {
+  Future<String> createProduct(productModel product) async
+  {
     try {
       final result = await _db.collection('Products').add(product.toJson());
       return result.id;
@@ -31,11 +32,10 @@ class productRepository extends GetxController {
   // create new product category
   Future<String> createProductCategory(
     productCategoryModel productCategory,
-  ) async {
+  ) async
+  {
     try {
-      final data = await _db
-          .collection('ProductCategory')
-          .add(productCategory.toJson());
+      final data = await _db.collection('ProductCategory').add(productCategory.toJson());
       return data.id;
     } on FirebaseException catch (e) {
       throw 'Something went wrong category 1:3a';
@@ -48,7 +48,26 @@ class productRepository extends GetxController {
     }
   }
 
-  Future<void> updateProductSpecificValue(id, Map<String, dynamic> data) async {
+
+  Future<void> updateProduct(productModel product) async
+  {
+    try {
+      await _db.collection('Products').doc(product.id).update(product.toJson());
+    } on FirebaseException catch (e) {
+      throw 'Something went wrong category 1:1a';
+    } on FormatException catch (e) {
+      throw 'Something went wrong category 1:1a';
+    } on PlatformException catch (e) {
+      throw 'Something went wrong category 1:1b';
+    } catch (e) {
+      throw 'Something went wrong category 1:1c';
+    }
+  }
+
+
+
+  Future<void> updateProductSpecificValue(id, Map<String, dynamic> data) async
+  {
     try {
       await _db.collection('Products').doc(id).update(data);
     } on FirebaseException catch (e) {
@@ -62,7 +81,9 @@ class productRepository extends GetxController {
     }
   }
 
-  Future<List<productModel>> getAllProduct() async {
+
+  Future<List<productModel>> getAllProduct() async
+  {
     try {
       final snapshot = await _db.collection('Products').get();
       return snapshot.docs
@@ -77,19 +98,12 @@ class productRepository extends GetxController {
     }
   }
 
-  Future<List<productCategoryModel>> getProductCategories(
-    String productId,
-  ) async {
+  // Get limited featured products
+  Future<List<productCategoryModel>> getProductCategories(String productId) async
+  {
     try {
-      final snapshot = await _db
-          .collection('ProductCategory')
-          .where('productId', isEqualTo: productId)
-          .get();
-      return snapshot.docs
-          .map(
-            (querySnapshot) => productCategoryModel.fromSnapshot(querySnapshot),
-          )
-          .toList();
+      final snapshot = await _db.collection('ProductCategory').where('productId', isEqualTo: productId).get();
+      return snapshot.docs.map((querySnapshot) => productCategoryModel.fromSnapshot(querySnapshot),).toList();
     } on FirebaseException catch (e) {
       throw 'Something went wrong category 1:1a';
     } on PlatformException catch (e) {
@@ -99,7 +113,26 @@ class productRepository extends GetxController {
     }
   }
 
-  Future<void> deleteProduct(productModel product) async {
+  // Remove product category
+  Future<void> removeProductCategory(String productId, String categoryId) async
+  {
+    try {
+      final result = await _db.collection('ProductCategory').where('productId', isEqualTo: productId).where('categoryId', isEqualTo: categoryId).get();
+
+      for (final doc in result.docs) {
+        await doc.reference.delete();
+      }
+    } on FirebaseException catch (e) {
+      throw 'Something went wrong category 1:1a';
+    } on PlatformException catch (e) {
+      throw 'Something went wrong category 1:1b';
+    } catch (e) {
+      throw 'Something went wrong category 1:1c';
+    }
+  }
+
+  Future<void> deleteProduct(productModel product) async
+  {
     try {
       await _db.runTransaction((transaction) async {
         final productRef = _db.collection('Products').doc(product.id);

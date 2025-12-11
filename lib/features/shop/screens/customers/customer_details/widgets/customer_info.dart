@@ -6,11 +6,12 @@ import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:ecommerce_admin_panel/utils/constants/image_strings.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import '../../../../../../data/model/user_model.dart';
 
 class customerInfo extends StatelessWidget {
   const customerInfo({super.key, required this.customer});
 
-  final userModel customer;
+  final UserModel customer;
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +126,7 @@ class customerInfo extends StatelessWidget {
                   children: [
                     Text('Registered', style: Theme.of(context).textTheme.titleLarge,),
                     /// TODO: needs attention
-                    Text(customer.formattedDate.toString()),
+                    Text('Today!'),
                   ],
                 ),
               ),
