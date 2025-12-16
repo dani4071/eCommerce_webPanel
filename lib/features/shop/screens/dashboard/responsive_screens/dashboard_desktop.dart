@@ -1,9 +1,11 @@
 import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
+import 'package:ecommerce_admin_panel/features/shop/controller/dashboard/dashboard_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/controller/product/product_image_controller.dart';
 import 'package:ecommerce_admin_panel/features/shop/screens/dashboard/table/data_table.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
 import '../widget/dashboard_card.dart';
 import '../widget/order_status_graph.dart';
@@ -15,6 +17,7 @@ class dashboardDesktopScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(productImageController());
+    final controllerr = Get.put(dashboardController());
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       body: SingleChildScrollView(
@@ -24,29 +27,87 @@ class dashboardDesktopScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // heading
-              Text('Dashboard', style: Theme.of(context).textTheme.headlineLarge,),
-              ElevatedButton(onPressed: () => controller.selectThumbnailImage(), child: Text('Select Single Image')),
-              SizedBox(height: danSizes.spacebtwsections,),
-              ElevatedButton(onPressed: () => controller.selectMultipleProductImages(), child: Text('Select Multiple Image')),
-              SizedBox(height: danSizes.spacebtwsections,),
-
+              Text(
+                'Dashboard',
+                style: Theme.of(context).textTheme.headlineLarge,
+              ),
+              ElevatedButton(
+                onPressed: () => controller.selectThumbnailImage(),
+                child: Text('Select Single Image'),
+              ),
+              SizedBox(height: danSizes.spacebtwsections),
+              ElevatedButton(
+                onPressed: () => controller.selectMultipleProductImages(),
+                child: Text('Select Multiple Image'),
+              ),
+              SizedBox(height: danSizes.spacebtwsections),
 
               // Cards
               Row(
                 children: [
-                  Expanded(child: danDashboardCard(stats: 25, title: 'Sales total', subtitle: '\$365.6',)),
-                  SizedBox(width: danSizes.spacebtwItems,),
-                  Expanded(child: danDashboardCard(stats: 15, title: 'Average Order Value', subtitle: '\$25',)),
-                  SizedBox(width: danSizes.spacebtwItems,),
-                  Expanded(child: danDashboardCard(stats: 44, title: 'Total Orders', subtitle: '36',)),
-                  SizedBox(width: danSizes.spacebtwItems,),
-                  Expanded(child: danDashboardCard(stats: 2, title: 'Visitors', subtitle: '25,035',)),
+                  Expanded(
+                    child: Obx(
+                      () => danDashboardCard(
+                        headingIcon: Iconsax.note,
+                        headingIconColor: Colors.blue,
+                        headingIconBgColor: Colors.blue.withOpacity(0.1),
+                        context: context,
+                        stats: 25,
+                        title: 'Sales total',
+                        subtitle:
+                            '\$${controllerr.allItems.fold(0.0, (previousValue, element) => previousValue + element.totalAmount).toString()}',
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: danSizes.spacebtwItems),
+                  Expanded(
+                    child: Obx(
+                      () => danDashboardCard(
+                        headingIcon: Iconsax.external_drive,
+                        headingIconColor: Colors.green,
+                        headingIconBgColor: Colors.green.withOpacity(0.1),
+                        context: context,
+                        stats: 15,
+                        title: 'Average Order Value',
+                        subtitle:
+                            '\$${(controllerr.orderControllerr.allItems.fold(0.0, (previousValue, element) => previousValue + element.totalAmount) / controllerr.orderControllerr.allItems.length).toStringAsFixed(2)}',
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: danSizes.spacebtwItems),
+                  Expanded(
+                    child: Obx(
+                      ()=> danDashboardCard(
+                        headingIcon: Iconsax.box,
+                        headingIconColor: Colors.deepPurple,
+                        headingIconBgColor: Colors.deepPurple.withOpacity(0.1),
+                        context: context,
+                        stats: 44,
+                        title: 'Total Orders',
+                        subtitle: '\$${controllerr.orderControllerr.allItems.length}',
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: danSizes.spacebtwItems),
+                  Expanded(
+                    child: Obx(
+                      ()=> danDashboardCard(
+                        headingIcon: Iconsax.user,
+                        headingIconColor: Colors.deepOrange,
+                        headingIconBgColor: Colors.deepOrange.withOpacity(0.1),
+                        context: context,
+                        stats: 2,
+                        title: 'Visitors',
+                        subtitle: controllerr.customerControllerr.allItems.length.toString(),
+                      ),
+                    ),
+                  ),
                 ],
               ),
 
-              SizedBox(height: danSizes.spacebtwsections,),
+              SizedBox(height: danSizes.spacebtwsections),
 
-
+              /// GRAPHS
               // Row
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,19 +116,22 @@ class dashboardDesktopScreen extends StatelessWidget {
                     flex: 2,
                     child: Column(
                       children: [
-
                         /// Bar chart
                         danWeeklySalesGraph(),
-                        SizedBox(height: danSizes.spacebtwsections,),
-
+                        SizedBox(height: danSizes.spacebtwsections),
 
                         /// Order
                         danCircularContainer(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Recent Orders', style: Theme.of(context).textTheme.headlineSmall,),
-                              SizedBox(height: danSizes.spacebtwItems,),
+                              Text(
+                                'Recent Orders',
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineSmall,
+                              ),
+                              SizedBox(height: danSizes.spacebtwItems),
                               dashboardOrderTable(),
                             ],
                           ),
@@ -76,13 +140,12 @@ class dashboardDesktopScreen extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(width: danSizes.spacebtwsections,),
-
+                  SizedBox(width: danSizes.spacebtwsections),
 
                   ///Pie chart
                   Expanded(child: orderStatusPieChart()),
                 ],
-              )
+              ),
             ],
           ),
         ),
@@ -90,8 +153,6 @@ class dashboardDesktopScreen extends StatelessWidget {
     );
   }
 }
-
-
 
 // class danDashboardCard extends StatelessWidget {
 //   const danDashboardCard({
@@ -142,7 +203,6 @@ class dashboardDesktopScreen extends StatelessWidget {
 //     );
 //   }
 // }
-
 
 /// delete if not needed.
 // class MyData extends DataTableSource

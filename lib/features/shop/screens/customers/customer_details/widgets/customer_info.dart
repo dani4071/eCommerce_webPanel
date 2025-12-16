@@ -31,8 +31,8 @@ class customerInfo extends StatelessWidget {
               danRoundedImage(
                 padding: 0,
                 backgroundColor: danColors.primaryBackground,
-                image: danImage.t2AppLogo,
-                imageType: ImageType.asset,
+                image: customer.profilePicture.isNotEmpty ? customer.profilePicture : danImage.t2AppLogo,
+                imageType: customer.profilePicture.isNotEmpty ? ImageType.network : ImageType.asset,
               ),
 
               SizedBox(width: danSizes.spacebtwItems,),
@@ -41,8 +41,8 @@ class customerInfo extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Coding with dan', style: Theme.of(context).textTheme.titleLarge, overflow: TextOverflow.ellipsis, maxLines: 1,),
-                    Text('support@codingwithdan.com', overflow: TextOverflow.ellipsis, maxLines: 1,),
+                    Text(customer.fullName, style: Theme.of(context).textTheme.titleLarge, overflow: TextOverflow.ellipsis, maxLines: 1,),
+                    Text(customer.email, overflow: TextOverflow.ellipsis, maxLines: 1,),
                   ],
                 ),
               ),
@@ -57,7 +57,7 @@ class customerInfo extends StatelessWidget {
               SizedBox(width: 120, child: Text('Username'),),
               Text(':'),
               SizedBox(width: danSizes.spacebtwItems / 2,),
-              Expanded(child: Text('cwt', style: Theme.of(context).textTheme.titleMedium,)),
+              Expanded(child: Text(customer.userName, style: Theme.of(context).textTheme.titleMedium,)),
             ],
           ),
           SizedBox(height: danSizes.spacebtwItems,),
@@ -67,7 +67,7 @@ class customerInfo extends StatelessWidget {
               SizedBox(width: 120, child: Text('Country'),),
               Text(':'),
               SizedBox(width: danSizes.spacebtwItems / 2,),
-              Expanded(child: Text('+44-7456-285429', style: Theme.of(context).textTheme.titleMedium,)),
+              Expanded(child: Text('UK', style: Theme.of(context).textTheme.titleMedium,)),
             ],
           ),
 
@@ -77,7 +77,7 @@ class customerInfo extends StatelessWidget {
               SizedBox(width: 120, child: Text('Phone Number'),),
               Text(':'),
               SizedBox(width: danSizes.spacebtwItems / 2,),
-              Expanded(child: Text('+44-7456-285429', style: Theme.of(context).textTheme.titleMedium,)),
+              Expanded(child: Text(customer.phoneNumber, style: Theme.of(context).textTheme.titleMedium,)),
             ],
           ),
           SizedBox(height: danSizes.spacebtwItems,),
@@ -126,6 +126,7 @@ class customerInfo extends StatelessWidget {
                   children: [
                     Text('Registered', style: Theme.of(context).textTheme.titleLarge,),
                     /// TODO: needs attention
+                    // Text(customer.formattedDate),
                     Text('Today!'),
                   ],
                 ),

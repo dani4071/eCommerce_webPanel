@@ -9,6 +9,8 @@ class orderScreens extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //// video 51 everything about order
+    //// couldnt add the address in order cause my database had no collection of address on the user collection so i wrote the code but skipped testing.
     return danSiteTemplate(
       desktop: ordersDesktopScreen(),
       tablet: ordersTabletScreen(),

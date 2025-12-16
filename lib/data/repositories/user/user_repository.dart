@@ -50,6 +50,7 @@ class UserRepository extends GetxController {
 
   // Function to fetch user details based on user id
   Future<UserModel> fetchUserDetails(String id) async
+  // Future<UserModel> fetchUserDetails() async
   {
     try {
       // final documentSnapshot = await _db.collection('Users').doc(id).get();

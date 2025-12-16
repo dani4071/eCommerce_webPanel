@@ -1,8 +1,12 @@
+import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
 import 'package:ecommerce_admin_panel/common/widgets/images/danRounded_image.dart';
+import 'package:ecommerce_admin_panel/features/personalization/controllers/settings_controller.dart';
 import 'package:ecommerce_admin_panel/utils/constants/colors.dart';
+import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:ecommerce_admin_panel/utils/constants/image_strings.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../../../routes/routes.dart';
@@ -27,11 +31,29 @@ class danSiderBar extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              danRoundedImage(
-                width: 100,
-                height: 100,
-                image: danImage.t2AppLogo,
-                backgroundColor: Colors.transparent,
+              Row(
+                children: [
+                  Obx(
+                    () => danRoundedImage(
+                      width: 60,
+                      height: 60,
+                      padding: 0,
+                      margin: danSizes.sm,
+                      backgroundColor: Colors.transparent,
+                      imageType: settingsController.instance.settings.value.appLogo.isNotEmpty ? ImageType.network : ImageType.asset,
+                      image: settingsController.instance.settings.value.appLogo.isNotEmpty ? settingsController.instance.settings.value.appLogo : danImage.t2AppLogo,
+                    ),
+                  ),
+                  Expanded(
+                    child: Obx(
+                        () => Text(
+                          settingsController.instance.settings.value.appName,
+                          style: Theme.of(context).textTheme.headlineLarge,
+                          overflow: TextOverflow.ellipsis,
+                        )
+                    ),
+                  )
+                ],
               ),
               SizedBox(height: danSizes.spacebtwsections,),
               Padding(

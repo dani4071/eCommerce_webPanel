@@ -67,11 +67,4 @@ class orderController extends danBaseController<orderModel> {
 
 
 
-
-
-
-
-
-
-
 }

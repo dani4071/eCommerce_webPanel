@@ -84,6 +84,7 @@ class danLoginForm extends StatelessWidget {
                 onPressed: () => controller.emailAndPasswordSignIn(),
                 //onPressed: () => controller.registerAdmin(),
                 child: Text(danTexts.signIn),
+                //child: Text('Register Admin'),
               ),
             ),
           ],

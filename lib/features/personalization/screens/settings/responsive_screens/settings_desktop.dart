@@ -1,5 +1,5 @@
 import 'package:ecommerce_admin_panel/common/widgets/breadcrumbs/breadcrumbs_with_heading.dart';
-import 'package:ecommerce_admin_panel/features/personalization/screens/profile/widgets/image_meta.dart';
+import 'package:ecommerce_admin_panel/features/personalization/screens/settings/widgets/image_meta.dart';
 import 'package:ecommerce_admin_panel/utils/constants/image_strings.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';

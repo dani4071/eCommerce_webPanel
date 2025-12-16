@@ -30,7 +30,7 @@ class customerDetailsDesktopScreen extends StatelessWidget {
               // BreadCrumbs
               danBreadCrumbsWithHeading(
                 returnToPreviousScreen: true,
-                heading: 'Nsofor Daniel',
+                heading: customer.fullName,
                 breadcrumbItems: [danRoutes.customers, 'Details'],
               ),
               SizedBox(height: danSizes.spacebtwsections,),

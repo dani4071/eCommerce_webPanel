@@ -1,9 +1,11 @@
 import 'package:ecommerce_admin_panel/common/custom_shapes/containers/circular_container.dart';
 import 'package:ecommerce_admin_panel/common/widgets/uploader/image_uploader.dart';
+import 'package:ecommerce_admin_panel/features/personalization/controllers/settings_controller.dart';
 import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:ecommerce_admin_panel/utils/constants/image_strings.dart';
 import 'package:ecommerce_admin_panel/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class imageAndMeta extends StatelessWidget {
@@ -11,6 +13,7 @@ class imageAndMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = settingsController.instance;
     return danCircularContainer(
       padding: EdgeInsets.symmetric(vertical: danSizes.lg, horizontal: danSizes.md),
       child: Row(
@@ -19,20 +22,22 @@ class imageAndMeta extends StatelessWidget {
           Column(
             children: [
               // user image
-              danImageUploader(
-                right: 10,
-                bottom: 20,
-                left: null,
-                width: 200,
-                height: 200,
-                circular: true,
-                icon: Iconsax.camera,
-                imageType: ImageType.asset,
-                image: danImage.t2AppLogo,
+              Obx(
+                () => danImageUploader(
+                  right: 10,
+                  bottom: 20,
+                  left: null,
+                  width: 200,
+                  height: 200,
+                  circular: true,
+                  icon: Iconsax.camera,
+                  onIconButtonPressed: () => controller.updateAppLogo(),
+                  imageType: controller.settings.value.appLogo.isNotEmpty ? ImageType.network : ImageType.asset,
+                  image: controller.settings.value.appLogo.isNotEmpty ? controller.settings.value.appLogo : danImage.t2AppLogo,
+                ),
               ),
               SizedBox(height: danSizes.spacebtwItems,),
-              Text('coding with dan', style: Theme.of(context).textTheme.headlineLarge,),
-              Text('support@codingwithDan.com'),
+              Obx(()=> Text(controller.settings.value.appName, style: Theme.of(context).textTheme.headlineLarge,)),
               SizedBox(height: danSizes.spacebtwItems,),
             ],
           )

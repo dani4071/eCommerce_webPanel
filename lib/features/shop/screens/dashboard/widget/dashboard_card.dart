@@ -1,3 +1,4 @@
+import 'package:ecommerce_admin_panel/common/widgets/icons/dan_circular_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -9,10 +10,12 @@ import '../../../../../utils/constants/sizes.dart';
 class danDashboardCard extends StatelessWidget {
 
   final String title, subtitle;
-  final IconData icon;
+  final IconData icon, headingIcon;
   final Color color;
   final int stats;
   final void Function()? onTap;
+  final BuildContext context;
+  final Color headingIconColor, headingIconBgColor;
 
 
   const danDashboardCard({
@@ -22,7 +25,11 @@ class danDashboardCard extends StatelessWidget {
     required this.stats,
     this.icon = Iconsax.arrow_up_3,
     this.color = danColors.success,
-    this.onTap
+    this.onTap,
+    required this.context,
+    required this.headingIcon,
+    required this.headingIconColor,
+    required this.headingIconBgColor,
   });
 
   @override
@@ -32,7 +39,18 @@ class danDashboardCard extends StatelessWidget {
       child: Column(
         // Heading
         children: [
-          danSectionHeading(title: title, textColor: danColors.textSecondary),
+          Row(
+            children: [
+              danCircularIcon(
+                iconn: headingIcon,
+                backGroundColor: headingIconBgColor,
+                color: headingIconColor,
+                size: danSizes.md,
+              ),
+              SizedBox(height: danSizes.spacebtwItems),
+              danSectionHeading(title: title, textColor: danColors.textSecondary),
+            ],
+          ),
           SizedBox(height: danSizes.spacebtwsections),
 
           Row(

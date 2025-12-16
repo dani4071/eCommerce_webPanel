@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-
+import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import '../../../../../common/custom_shapes/containers/circular_container.dart';
 import '../../../../../utils/constants/sizes.dart';
+import '../../../controller/dashboard/dashboard_controller.dart';
 import '../table/data_table.dart';
 import '../widget/dashboard_card.dart';
 import '../widget/order_status_graph.dart';
@@ -12,6 +14,7 @@ class dashboardMobileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controllerr = Get.put(dashboardController());
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       body: SingleChildScrollView(
@@ -27,38 +30,70 @@ class dashboardMobileScreen extends StatelessWidget {
               SizedBox(height: danSizes.spacebtwsections),
 
               // Cards
-              danDashboardCard(stats: 25, title: 'Sales total', subtitle: '\$365.6',),
+              danDashboardCard(
+                stats: 25,
+                title: 'Sales total',
+                subtitle: '\$${controllerr.allItems.fold(0.0, (previousValue, element) => previousValue + element.totalAmount).toString()}',
+                headingIcon: Iconsax.note,
+                headingIconColor: Colors.blue,
+                headingIconBgColor: Colors.blue.withOpacity(0.1),
+                context: context,
+              ),
               SizedBox(height: danSizes.spacebtwItems),
-              danDashboardCard(stats: 15, title: 'Average Order Value', subtitle: '\$25',),
+              danDashboardCard(
+                stats: 15,
+                title: 'Average Order Value',
+                subtitle: '\$${(controllerr.orderControllerr.allItems.fold(0.0, (previousValue, element) => previousValue + element.totalAmount) / controllerr.orderControllerr.allItems.length).toStringAsFixed(2)}',
+                headingIcon: Iconsax.external_drive,
+                headingIconColor: Colors.green,
+                headingIconBgColor: Colors.green.withOpacity(0.1),
+                context: context,
+              ),
               SizedBox(height: danSizes.spacebtwItems),
-              danDashboardCard(stats: 44, title: 'Total Orders', subtitle: '36',),
+              danDashboardCard(
+                stats: 44,
+                title: 'Total Orders',
+                subtitle: '\$${controllerr.orderControllerr.allItems.length}',
+                headingIcon: Iconsax.box,
+                headingIconColor: Colors.deepPurple,
+                headingIconBgColor: Colors.deepPurple.withOpacity(0.1),
+                context: context,
+              ),
               SizedBox(height: danSizes.spacebtwItems),
-              danDashboardCard(stats: 2, title: 'Visitors', subtitle: '25,035',),
-              SizedBox(height: danSizes.spacebtwsections,),
+              danDashboardCard(
+                stats: 2,
+                title: 'Visitors',
+                subtitle: controllerr.customerControllerr.allItems.length.toString(),
+                headingIcon: Iconsax.user,
+                headingIconColor: Colors.deepOrange,
+                headingIconBgColor: Colors.deepOrange.withOpacity(0.1),
+                context: context,
+              ),
+              SizedBox(height: danSizes.spacebtwsections),
 
-              SizedBox(height: danSizes.spacebtwsections,),
+              SizedBox(height: danSizes.spacebtwsections),
 
               // Bar graph
               danWeeklySalesGraph(),
-              SizedBox(height: danSizes.spacebtwsections,),
-
+              SizedBox(height: danSizes.spacebtwsections),
 
               // Order
               danCircularContainer(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Recent Orders', style: Theme.of(context).textTheme.headlineSmall,),
-                    SizedBox(height: danSizes.spacebtwItems,),
+                    Text(
+                      'Recent Orders',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    SizedBox(height: danSizes.spacebtwItems),
                     dashboardOrderTable(),
                   ],
                 ),
               ),
-              SizedBox(height: danSizes.spacebtwsections,),
-
+              SizedBox(height: danSizes.spacebtwsections),
 
               //Pie chart
-
               orderStatusPieChart(),
             ],
           ),

@@ -1,8 +1,10 @@
 import 'package:ecommerce_admin_panel/common/widgets/loaders/snackbar.dart';
 import 'package:ecommerce_admin_panel/data/model/user_model.dart';
 import 'package:ecommerce_admin_panel/data/repositories/authentication/authentication_repository.dart';
+import 'package:ecommerce_admin_panel/data/repositories/settings/settings_repository.dart';
 import 'package:ecommerce_admin_panel/data/repositories/user/user_repository.dart';
 import 'package:ecommerce_admin_panel/features/authentication/controllers/user_controller.dart';
+import 'package:ecommerce_admin_panel/features/personalization/models/setting_model.dart';
 import 'package:ecommerce_admin_panel/utils/Network/network_manager.dart';
 import 'package:ecommerce_admin_panel/utils/constants/enums.dart';
 import 'package:ecommerce_admin_panel/utils/constants/image_strings.dart';
@@ -123,6 +125,10 @@ class loginController extends GetxController {
           createAt: DateTime.now(),
         ),
       );
+
+      // create settings record in the firebase
+      final settingsRepositoryy = Get.put(settingsRepository());
+      await settingsRepositoryy.registerSettings(settingsModel(appLogo: '', appName: 'My App', taxRate: 0, shippingCost: 0));
 
       // Remove Loader
       danFullScreenLoader.stopLoading();
